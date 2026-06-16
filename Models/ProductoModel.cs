@@ -9,12 +9,10 @@ namespace WebDemo.Models
     {
 
     }
-   
+    public class ProductoModelViewList
+    {
+        public int Codigo { get; set; }
+        public string Descripcion{ get; set; }        
+    }
+
 }
-
-
-
-
-}zz
-zz
-zz
