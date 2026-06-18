@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Web.Mvc;
 using Nautilus.db;
 
 namespace WebDemo.Models
@@ -29,5 +31,15 @@ namespace WebDemo.Models
         public string Nombre { get; set; }
         public string Direccion { get; set; }
         public string Telefono { get; set; }
+    }
+
+    public class BancoStatic
+    {
+        public static List<SelectListItem> GetListado()
+        {
+            return Banco.FindAllStatic()
+                .Select(b => new SelectListItem { Text = b.Nombre, Value = b.Codigo.ToString() })
+                .ToList();
+        }
     }
 }

@@ -84,6 +84,7 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Controllers\LugarController.cs" />
+    <Compile Include="Controllers\MedioPagoController.cs" />
     <Compile Include="Controllers\ProductoController.cs">
       <SubType>Code</SubType>
     </Compile>
@@ -147,6 +148,7 @@
     <Compile Include="Models\ClienteModel.cs" />
     <Compile Include="Models\LocalidadModels.cs" />
     <Compile Include="Models\LugarModel.cs" />
+    <Compile Include="Models\MedioPagoModel.cs" />
     <Compile Include="Models\ProductoModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -1879,6 +1881,9 @@
     <Content Include="Views\Lugar\Create.aspx" />
     <Content Include="Views\Lugar\Index.aspx" />
     <Content Include="Views\Lugar\Show.aspx" />
+    <Content Include="Views\MedioPago\Create.aspx" />
+    <Content Include="Views\MedioPago\Index.aspx" />
+    <Content Include="Views\MedioPago\Show.aspx" />
     <Content Include="Views\Producto\Index.aspx" />
     <Content Include="Views\Producto\Listado.aspx" />
     <Content Include="Web.config" />
