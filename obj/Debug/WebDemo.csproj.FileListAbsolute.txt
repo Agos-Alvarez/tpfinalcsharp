@@ -16,3 +16,20 @@ C:\universidad\lpl\2026\Lenguaje C#\tpfinalCSharp\bin\zh-CN\Npgsql.resources.dll
 C:\universidad\lpl\2026\Lenguaje C#\tpfinalCSharp\obj\Debug\WebDemo.csprojResolveAssemblyReference.cache
 C:\universidad\lpl\2026\Lenguaje C#\tpfinalCSharp\obj\Debug\WebDemo.dll
 C:\universidad\lpl\2026\Lenguaje C#\tpfinalCSharp\obj\Debug\WebDemo.pdb
+C:\Users\Alex\Documents\labortorio\tpfinal-csharp\tpfinalcsharp\bin\WebDemo.dll
+C:\Users\Alex\Documents\labortorio\tpfinal-csharp\tpfinalcsharp\bin\WebDemo.pdb
+C:\Users\Alex\Documents\labortorio\tpfinal-csharp\tpfinalcsharp\bin\Newtonsoft.Json.dll
+C:\Users\Alex\Documents\labortorio\tpfinal-csharp\tpfinalcsharp\bin\Npgsql.dll
+C:\Users\Alex\Documents\labortorio\tpfinal-csharp\tpfinalcsharp\bin\Mono.Security.dll
+C:\Users\Alex\Documents\labortorio\tpfinal-csharp\tpfinalcsharp\bin\Newtonsoft.Json.pdb
+C:\Users\Alex\Documents\labortorio\tpfinal-csharp\tpfinalcsharp\bin\Newtonsoft.Json.xml
+C:\Users\Alex\Documents\labortorio\tpfinal-csharp\tpfinalcsharp\bin\Npgsql.pdb
+C:\Users\Alex\Documents\labortorio\tpfinal-csharp\tpfinalcsharp\bin\Npgsql.xml
+C:\Users\Alex\Documents\labortorio\tpfinal-csharp\tpfinalcsharp\bin\de\Npgsql.resources.dll
+C:\Users\Alex\Documents\labortorio\tpfinal-csharp\tpfinalcsharp\bin\es\Npgsql.resources.dll
+C:\Users\Alex\Documents\labortorio\tpfinal-csharp\tpfinalcsharp\bin\fi\Npgsql.resources.dll
+C:\Users\Alex\Documents\labortorio\tpfinal-csharp\tpfinalcsharp\bin\fr\Npgsql.resources.dll
+C:\Users\Alex\Documents\labortorio\tpfinal-csharp\tpfinalcsharp\bin\ja\Npgsql.resources.dll
+C:\Users\Alex\Documents\labortorio\tpfinal-csharp\tpfinalcsharp\bin\zh-CN\Npgsql.resources.dll
+C:\Users\Alex\Documents\labortorio\tpfinal-csharp\tpfinalcsharp\obj\Debug\WebDemo.dll
+C:\Users\Alex\Documents\labortorio\tpfinal-csharp\tpfinalcsharp\obj\Debug\WebDemo.pdb

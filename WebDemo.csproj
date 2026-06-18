@@ -72,6 +72,7 @@
     <Reference Include="System.EnterpriseServices" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Controllers\BancoController.cs" />
     <Compile Include="Controllers\ClienteController.cs" />
     <Compile Include="Controllers\FacturaController.cs">
       <SubType>Code</SubType>
@@ -82,6 +83,7 @@
     <Compile Include="Controllers\LocalidadController.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Controllers\LugarController.cs" />
     <Compile Include="Controllers\ProductoController.cs">
       <SubType>Code</SubType>
     </Compile>
@@ -141,8 +143,10 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Models\BancoModel.cs" />
     <Compile Include="Models\ClienteModel.cs" />
     <Compile Include="Models\LocalidadModels.cs" />
+    <Compile Include="Models\LugarModel.cs" />
     <Compile Include="Models\ProductoModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -1859,6 +1863,9 @@
     <Content Include="Scripts\js\bootstrap.esm.min.js" />
     <Content Include="Scripts\js\bootstrap.js" />
     <Content Include="Scripts\js\bootstrap.min.js" />
+    <Content Include="Views\Banco\Create.aspx" />
+    <Content Include="Views\Banco\Index.aspx" />
+    <Content Include="Views\Banco\Show.aspx" />
     <Content Include="Views\Cliente\ClienteError.aspx" />
     <Content Include="Views\Cliente\Listado.aspx" />
     <Content Include="Views\Cliente\Show.aspx" />
@@ -1869,6 +1876,9 @@
     <Content Include="Views\Localidad\Create.aspx" />
     <Content Include="Views\Localidad\Index.aspx" />
     <Content Include="Views\Localidad\Show.aspx" />
+    <Content Include="Views\Lugar\Create.aspx" />
+    <Content Include="Views\Lugar\Index.aspx" />
+    <Content Include="Views\Lugar\Show.aspx" />
     <Content Include="Views\Producto\Index.aspx" />
     <Content Include="Views\Producto\Listado.aspx" />
     <Content Include="Web.config" />
