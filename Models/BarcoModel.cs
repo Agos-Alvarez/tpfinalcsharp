@@ -35,10 +35,9 @@ namespace WebDemo.Models
             PropertyDescriptorCollection properties = TypeDescriptor.GetProperties(value);
             object matriculaCheck = properties.Find(MatriculaProperty, true).GetValue(value);
             bool isNew = Convert.ToBoolean(properties.Find("IsNew", true).GetValue(value));
-            Barco barco = null;
             if (isNew)
             {
-                barco = Barco.FindByKeyStatic(matriculaCheck);
+                var barco = Barco.FindByKeyStatic(matriculaCheck);
                 if (barco != null)
                     return false;
             }
@@ -80,6 +79,16 @@ namespace WebDemo.Models
         public float Capacidad { get; set; }
         public int Tipo { get; set; }
         public bool Activo { get; set; }
+    }
+
+    public class BarcoTripulanteViewItem
+    {
+        public int MatBarco { get; set; }
+        public string CuilTripulante { get; set; }
+        public string NombreTripulante { get; set; }
+        public DateTime FDesde { get; set; }
+        public DateTime? FHasta { get; set; }
+        public string FDesdeStr { get { return FDesde.ToString("yyyy-MM-dd"); } }
     }
 
     public class BarcoStatic

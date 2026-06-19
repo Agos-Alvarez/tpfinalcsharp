@@ -61,7 +61,9 @@ namespace Nautilus.db
         {
             get {
                 //TODO
-                return null;
+                if (_barco == null && _mat_barco > 0)
+                    _barco = Barco.FindByKeyStatic(_mat_barco);
+                return _barco;
             }
         }
 
@@ -69,7 +71,9 @@ namespace Nautilus.db
         {
             get {
                 //TODO
-                return null;
+                if (_tripulante == null && !string.IsNullOrEmpty(_cuil_tripulante))
+                    _tripulante = Tripulante.FindByKeyStatic(_cuil_tripulante);
+                return _tripulante;
             }
         }
         #endregion

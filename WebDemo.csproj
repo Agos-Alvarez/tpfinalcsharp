@@ -90,6 +90,7 @@
     <Compile Include="Controllers\ProductoController.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Controllers\TripulanteController.cs" />
     <Compile Include="db\AccessDB.cs" />
     <Compile Include="db\IAccessDB.cs" />
     <Compile Include="db\IAuditable.cs" />
@@ -154,6 +155,7 @@
     <Compile Include="Models\LugarModel.cs" />
     <Compile Include="Models\MedioPagoModel.cs" />
     <Compile Include="Models\ProductoModel.cs" />
+    <Compile Include="Models\TripulanteModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -1882,7 +1884,9 @@
     <Content Include="Views\Cliente\Index.aspx" />
     <Content Include="Views\Factura\Detail.aspx" />
     <Content Include="Views\Factura\Index.aspx" />
+    <Content Include="Views\Inspector\Create.aspx" />
     <Content Include="Views\Inspector\Index.aspx" />
+    <Content Include="Views\Inspector\Show.aspx" />
     <Content Include="Views\Localidad\Create.aspx" />
     <Content Include="Views\Localidad\Index.aspx" />
     <Content Include="Views\Localidad\Show.aspx" />
@@ -1894,6 +1898,9 @@
     <Content Include="Views\MedioPago\Show.aspx" />
     <Content Include="Views\Producto\Index.aspx" />
     <Content Include="Views\Producto\Listado.aspx" />
+    <Content Include="Views\Tripulante\Create.aspx" />
+    <Content Include="Views\Tripulante\Index.aspx" />
+    <Content Include="Views\Tripulante\Show.aspx" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>

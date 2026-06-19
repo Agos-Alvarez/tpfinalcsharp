@@ -6,6 +6,14 @@
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
+<%
+    var tripulacion = (ViewData["Tripulacion"] as List<WebDemo.Models.BarcoTripulanteViewItem>)
+                      ?? new List<WebDemo.Models.BarcoTripulanteViewItem>();
+    var disponibles  = (ViewData["TripulantesDisponibles"] as List<System.Web.Mvc.SelectListItem>)
+                      ?? new List<System.Web.Mvc.SelectListItem>();
+%>
+
+<%-- CARD 1: Datos del barco --%>
 <div class="card shadow mb-4">
     <div class="card-header py-3 d-flex align-items-center">
         <h5 class="m-0 font-weight-bold text-primary"><i class="fas fa-edit mr-2"></i>Datos de Barco</h5>
@@ -73,5 +81,116 @@
     <% } %>
     </div>
 </div>
+
+<%-- CARD 2: Tripulación --%>
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary"><i class="fas fa-users mr-2"></i>Tripulación asignada</h6>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered mb-0">
+                <thead class="thead-light">
+                    <tr>
+                        <th>CUIL</th>
+                        <th>Tripulante</th>
+                        <th>Desde</th>
+                        <th>Hasta</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (tripulacion.Count > 0) {
+                           foreach (var t in tripulacion) { %>
+                    <tr>
+                        <td><%: t.CuilTripulante %></td>
+                        <td><%: t.NombreTripulante %></td>
+                        <td><%: t.FDesde.ToString("dd/MM/yyyy") %></td>
+                        <td><%= t.FHasta.HasValue ? t.FHasta.Value.ToString("dd/MM/yyyy") : "-" %></td>
+                        <td class="text-center">
+                            <a href="/Barco/QuitarTripulante?matBarco=<%: t.MatBarco %>&cuilTripulante=<%: t.CuilTripulante %>&fDesde=<%: t.FDesdeStr %>"
+                               class="btn btn-danger btn-sm"
+                               title="Quitar"
+                               onclick="return confirm('¿Quitar este tripulante del barco?');">
+                                <i class="fas fa-user-minus"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    <%     }
+                       } else { %>
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-3">
+                            <i class="fas fa-inbox fa-2x d-block mb-2"></i>Sin tripulantes asignados
+                        </td>
+                    </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+
+        <hr />
+        <h6 class="font-weight-bold text-primary mt-3"><i class="fas fa-user-plus mr-2"></i>Asignar tripulante</h6>
+        <% using (Html.BeginForm("AsignarTripulante", "Barco", FormMethod.Post)) { %>
+            <%: Html.Hidden("matBarco", Model.Matricula) %>
+            <div class="form-group row">
+                <label class="col-sm-3 col-form-label">Tripulante</label>
+                <div class="col-sm-5">
+                    <select name="cuilTripulante" class="form-control">
+                        <% foreach (var op in disponibles) { %>
+                        <option value="<%: op.Value %>"><%: op.Text %></option>
+                        <% } %>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label class="col-sm-3 col-form-label">Fecha desde</label>
+                <div class="col-sm-5">
+                    <input type="date" name="fDesde" class="form-control" />
+                </div>
+            </div>
+            <div class="form-group row">
+                <label class="col-sm-3 col-form-label">Fecha hasta <small class="text-muted">(opcional)</small></label>
+                <div class="col-sm-5">
+                    <input type="date" name="fHasta" class="form-control" />
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-sm-3"></div>
+                <div class="col-sm-5">
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-user-plus mr-1"></i>Asignar
+                    </button>
+                </div>
+            </div>
+        <% } %>
+    </div>
+</div>
+
 <script src="/Content/js/sweetalert2.js"></script>
+<script type="text/javascript">
+    <% if (TempData["Success"] != null) { %>
+    window.setTimeout(function () {
+        Swal.fire({
+            type: 'success',
+            title: 'Operaci&oacute;n exitosa',
+            text: '<%: TempData["Success"] %>',
+            confirmButtonColor: '#4e73df',
+            confirmButtonText: 'Aceptar',
+            timer: 3000,
+            timerProgressBar: true
+        });
+    }, 100);
+    <% } %>
+    <% if (TempData["Error"] != null) { %>
+    window.setTimeout(function () {
+        Swal.fire({
+            type: 'error',
+            title: 'Error',
+            text: '<%: TempData["Error"] %>',
+            confirmButtonColor: '#e74a3b',
+            confirmButtonText: 'Cerrar'
+        });
+    }, 100);
+    <% } %>
+</script>
 </asp:Content>

@@ -54,11 +54,13 @@ namespace Nautilus.db
         #region Relaciones con otras entidades
         public Localidad LocalidadObj
         {
-            get {
-                //TODO
-                return null;
+            get
+            {
+                if (_localidad == null && _codpostal > 0)
+                    _localidad = Localidad.FindByKeyStatic(_codpostal);
+                return _localidad;
             }
-        }    
+        }   
         #endregion
     }
 }

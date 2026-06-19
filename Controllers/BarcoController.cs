@@ -86,6 +86,8 @@ namespace WebDemo.Controllers
                 Activo = barco.Activo,
                 IsNew = false
             };
+
+            CargarDatosTripulacion(id);
             return View(model);
         }
 
@@ -94,7 +96,10 @@ namespace WebDemo.Controllers
         public ActionResult Update(BarcoModel model)
         {
             if (!ModelState.IsValid)
+            {
+                CargarDatosTripulacion(model.Matricula);
                 return View("Show", model);
+            }
 
             var barco = Barco.FindByKeyStatic(model.Matricula);
             barco.Nombre = model.Nombre;
@@ -111,7 +116,56 @@ namespace WebDemo.Controllers
             }
 
             ModelState.AddModelError("", "Error al actualizar el barco.");
+            CargarDatosTripulacion(model.Matricula);
             return View("Show", model);
+        }
+
+        // POST /Barco/AsignarTripulante
+        [HttpPost]
+        public ActionResult AsignarTripulante(int matBarco, string cuilTripulante, string fDesde, string fHasta)
+        {
+            DateTime fechaDesde;
+            if (!DateTime.TryParseExact(fDesde, "yyyy-MM-dd",
+                    System.Globalization.CultureInfo.InvariantCulture,
+                    System.Globalization.DateTimeStyles.None, out fechaDesde))
+            {
+                TempData["Error"] = "Fecha de inicio inválida.";
+                return Redirect("/Barco/Show/" + matBarco);
+            }
+
+            DateTime fechaHasta;
+            bool tieneHasta = DateTime.TryParseExact(fHasta, "yyyy-MM-dd",
+                    System.Globalization.CultureInfo.InvariantCulture,
+                    System.Globalization.DateTimeStyles.None, out fechaHasta);
+
+            var bt = new BarcoTripulante();
+            bt.MatBarco = matBarco;
+            bt.CuilTripulante = cuilTripulante;
+            bt.FDesde = fechaDesde;
+            bt.FHasta = tieneHasta ? (DateTime?)fechaHasta : null;
+
+            if (bt.SaveObj())
+                TempData["Success"] = "Tripulante asignado correctamente.";
+            else
+                TempData["Error"] = "Error al asignar tripulante.";
+
+            return Redirect("/Barco/Show/" + matBarco);
+        }
+
+        // GET /Barco/QuitarTripulante?matBarco=5&cuilTripulante=20-1234-9&fDesde=2025-01-15
+        public ActionResult QuitarTripulante(int matBarco, string cuilTripulante, string fDesde)
+        {
+            DateTime fechaDesde;
+            if (DateTime.TryParseExact(fDesde, "yyyy-MM-dd",
+                    System.Globalization.CultureInfo.InvariantCulture,
+                    System.Globalization.DateTimeStyles.None, out fechaDesde))
+            {
+                if (BarcoTripulante.DeleteByKeyStatic(matBarco, cuilTripulante, fechaDesde))
+                    TempData["Success"] = "Tripulante quitado correctamente.";
+                else
+                    TempData["Error"] = "Error al quitar tripulante.";
+            }
+            return Redirect("/Barco/Show/" + matBarco);
         }
 
         // GET /Barco/Listado
@@ -187,6 +241,38 @@ namespace WebDemo.Controllers
             return File(System.Text.Encoding.UTF8.GetPreamble()
                         .Concat(System.Text.Encoding.UTF8.GetBytes(csv.ToString())).ToArray(),
                         "text/csv; charset=utf-8", "barcos.csv");
+        }
+
+        // Carga datos de tripulacion en ViewData para la vista Show
+        private void CargarDatosTripulacion(int matBarco)
+        {
+            var asignaciones = BarcoTripulante.FindAllStatic("mat_barco = " + matBarco);
+            var todosTripulantes = Tripulante.FindAllStatic();
+            var tripDict = todosTripulantes.ToDictionary(t => t.Cuil);
+
+            var tripulacion = asignaciones.Select(a => new BarcoTripulanteViewItem
+            {
+                MatBarco = a.MatBarco,
+                CuilTripulante = a.CuilTripulante,
+                NombreTripulante = tripDict.ContainsKey(a.CuilTripulante)
+                                     ? tripDict[a.CuilTripulante].Apellido + ", " + tripDict[a.CuilTripulante].Nombres
+                                     : a.CuilTripulante,
+                FDesde = a.FDesde,
+                FHasta = a.FHasta
+            }).ToList();
+
+            var cuilsEnBarco = new HashSet<string>(asignaciones.Select(a => a.CuilTripulante));
+            var disponibles = todosTripulantes
+                .Where(t => !cuilsEnBarco.Contains(t.Cuil))
+                .Select(t => new SelectListItem
+                {
+                    Value = t.Cuil,
+                    Text = t.Apellido + ", " + t.Nombres
+                }).ToList();
+            disponibles.Insert(0, new SelectListItem { Value = "", Text = "-- Seleccionar tripulante --" });
+
+            ViewData["Tripulacion"] = tripulacion;
+            ViewData["TripulantesDisponibles"] = disponibles;
         }
 
         private string EscapeCsv(string s)

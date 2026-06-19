@@ -43,5 +43,16 @@ namespace Nautilus.db
         {
             return ORMDB<BarcoTripulante>.FindbyKey(key);
         }
+
+        public static bool DeleteByKeyStatic(int matBarco, string cuilTripulante, DateTime fDesde)
+        {
+            string sql = String.Format(
+                "DELETE FROM barco_tripulante WHERE mat_barco = {0} AND cuil_tripulante = '{1}' AND f_desde = '{2}'",
+                matBarco,
+                cuilTripulante.Replace("'", "''"),
+                fDesde.ToString("yyyy-MM-dd"));
+            AccessDB.GetExecuteSQL(sql);
+            return true;
+        }
     }
 }
