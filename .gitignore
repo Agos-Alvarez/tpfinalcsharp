@@ -1,4 +1,11 @@
-cat >> .gitignore << 'EOF'
+cat > .gitignore << 'EOF'
+*.o
+*.exe
+*.zip
+*.doc
+*.chm
+*.png
+*.log
 [Bb]in/
 [Oo]bj/
 packages/
