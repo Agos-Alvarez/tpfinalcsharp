@@ -1,8 +1,10 @@
-*.o
-*.exe
-*.zip
-*.doc
-*.chm
-*.png
-*.log
-web.config
+cat >> .gitignore << 'EOF'
+[Bb]in/
+[Oo]bj/
+packages/
+.vs/
+*.user
+*.suo
+Web.config
+Views/Web.config
+EOF
