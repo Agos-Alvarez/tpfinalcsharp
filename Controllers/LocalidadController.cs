@@ -92,6 +92,111 @@ namespace WebDemo.Controllers
             var datatable = new DataTableLocalidad { data = Localidad.FindAllStatic().Select(e => new LocalidadModel { CodigoPostal = e.Codigo, Nombre = e.Nombre }).ToList() };
             return Content(JsonConvert.SerializeObject(datatable));
         }
-        
+
+       public ActionResult Listado(string search, string sortField, string sortDir,
+                                    int page = 1, int pageSize = 10)
+        {
+            var localidades = Localidad.FindAllStatic();
+
+            if (!string.IsNullOrEmpty(search))
+            {
+                var s = search.ToLower();
+                localidades = localidades.Where(l =>
+                    l.Codigo.ToString().Contains(s) ||
+                    (l.Nombre ?? "").ToLower().Contains(s)
+                ).ToList();
+            }
+
+            bool asc = sortDir != "desc";
+            switch (sortField)
+            {
+                case "codigo":
+                    localidades = asc ? localidades.OrderBy(l => l.Codigo).ToList()
+                                      : localidades.OrderByDescending(l => l.Codigo).ToList();
+                    break;
+                case "nombre":
+                    localidades = asc ? localidades.OrderBy(l => l.Nombre).ToList()
+                                      : localidades.OrderByDescending(l => l.Nombre).ToList();
+                    break;
+                default:
+                    localidades = localidades.OrderBy(l => l.Nombre).ToList();
+                    break;
+            }
+
+            int total = localidades.Count;
+            int totalPages = (int)Math.Ceiling((double)total / pageSize);
+            if (page < 1) page = 1;
+            if (page > totalPages && totalPages > 0) page = totalPages;
+
+            var model = localidades
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .Select(l => new LocalidadModel
+                {
+                    CodigoPostal = l.Codigo,
+                    Nombre = l.Nombre
+                }).ToList();
+
+            ViewData["Search"] = search;
+            ViewData["SortField"] = sortField;
+            ViewData["SortDir"] = sortDir;
+            ViewData["Page"] = page;
+            ViewData["PageSize"] = pageSize;
+            ViewData["TotalPages"] = totalPages;
+            ViewData["Total"] = total;
+
+            return View(model);
+        }
+
+        public ActionResult ExportarListado(string search, string sortField, string sortDir)
+        {
+            var localidades = Localidad.FindAllStatic();
+
+            if (!string.IsNullOrEmpty(search))
+            {
+                var s = search.ToLower();
+                localidades = localidades.Where(l =>
+                    l.Codigo.ToString().Contains(s) ||
+                    (l.Nombre ?? "").ToLower().Contains(s)
+                ).ToList();
+            }
+
+            bool asc = sortDir != "desc";
+            switch (sortField)
+            {
+                case "codigo":
+                    localidades = asc ? localidades.OrderBy(l => l.Codigo).ToList()
+                                      : localidades.OrderByDescending(l => l.Codigo).ToList();
+                    break;
+                case "nombre":
+                    localidades = asc ? localidades.OrderBy(l => l.Nombre).ToList()
+                                      : localidades.OrderByDescending(l => l.Nombre).ToList();
+                    break;
+                default:
+                    localidades = localidades.OrderBy(l => l.Nombre).ToList();
+                    break;
+            }
+
+            var csv = new System.Text.StringBuilder();
+            csv.AppendLine("Codigo Postal;Nombre");
+            foreach (var l in localidades)
+            {
+                csv.AppendFormat("{0};{1}\r\n",
+                    l.Codigo,
+                    EscapeCsvLoc(l.Nombre));
+            }
+
+            return File(
+                System.Text.Encoding.UTF8.GetPreamble()
+                    .Concat(System.Text.Encoding.UTF8.GetBytes(csv.ToString())).ToArray(),
+                "text/csv; charset=utf-8",
+                "localidades.csv");
+        }
+
+        private static string EscapeCsvLoc(string value)
+        {
+            if (string.IsNullOrEmpty(value)) return "";
+            return "\"" + value.Replace("\"", "\"\"") + "\"";
+        }
     }
 }

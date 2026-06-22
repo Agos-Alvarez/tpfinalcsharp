@@ -118,7 +118,9 @@ namespace Nautilus.db
         public Barco BarcoObj
         {
             get {
-                //TODO
+                if (_barco == null && _mat_barco != 0)
+                
+                    _barco = Barco.FindByKeyStatic(_mat_barco);
                 return null;
             }
         }
@@ -126,7 +128,8 @@ namespace Nautilus.db
         public Lugar LugarOrigenObj
         {
             get {
-                //TODO
+                if (_lugarOrigen == null && _cod_lug_o != 0)
+                    _lugarOrigen = Lugar.FindByKeyStatic(_cod_lug_o);
                 return null;
             }
         }
@@ -134,7 +137,8 @@ namespace Nautilus.db
         public Lugar LugarDestinoObj
         {
             get {
-                //TODO
+                if (_lugarDestino == null && _cod_lug_d != 0)
+                    _lugarDestino = Lugar.FindByKeyStatic(_cod_lug_d);
                 return null;
             }
         }

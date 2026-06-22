@@ -88,6 +88,7 @@
   <ItemGroup>
     <Compile Include="Controllers\BancoController.cs" />
     <Compile Include="Controllers\BarcoController.cs" />
+    <Compile Include="Controllers\CampaniaController.cs" />
     <Compile Include="Controllers\ClienteController.cs" />
     <Compile Include="Controllers\FacturaController.cs">
       <SubType>Code</SubType>
@@ -163,6 +164,7 @@
     </Compile>
     <Compile Include="Models\BancoModel.cs" />
     <Compile Include="Models\BarcoModel.cs" />
+    <Compile Include="Models\Campaniammodel.cs" />
     <Compile Include="Models\ClienteModel.cs" />
     <Compile Include="Models\InspectorModel.cs" />
     <Compile Include="Models\LocalidadModels.cs" />
@@ -1891,6 +1893,10 @@
     <Content Include="Views\Barco\Create.aspx" />
     <Content Include="Views\Barco\Index.aspx" />
     <Content Include="Views\Barco\Show.aspx" />
+    <Content Include="Views\Campania\Create.aspx" />
+    <Content Include="Views\Campania\Index.aspx" />
+    <Content Include="Views\Campania\Listado.aspx" />
+    <Content Include="Views\Campania\Show.aspx" />
     <Content Include="Views\Cliente\ClienteError.aspx" />
     <Content Include="Views\Cliente\Listado.aspx" />
     <Content Include="Views\Cliente\Show.aspx" />
@@ -1903,6 +1909,7 @@
     <Content Include="Views\Inspector\Show.aspx" />
     <Content Include="Views\Localidad\Create.aspx" />
     <Content Include="Views\Localidad\Index.aspx" />
+    <Content Include="Views\Localidad\Listado.aspx" />
     <Content Include="Views\Localidad\Show.aspx" />
     <Content Include="Views\Lugar\Create.aspx" />
     <Content Include="Views\Lugar\Index.aspx" />
