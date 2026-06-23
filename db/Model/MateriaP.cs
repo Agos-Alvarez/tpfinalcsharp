@@ -55,7 +55,10 @@ namespace Nautilus.db
         public Campania CampaniaObj
         {
             get {
-                //TODO
+                if (_campania == null && _cod_camp != 0)
+                {
+                    _campania = Campania.FindByKeyStatic(_cod_camp);
+                }
                 return null;
             }
         }

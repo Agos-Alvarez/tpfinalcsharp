@@ -102,6 +102,7 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Controllers\LugarController.cs" />
+    <Compile Include="Controllers\MateriaPController.cs" />
     <Compile Include="Controllers\MedioPagoController.cs" />
     <Compile Include="Controllers\ProductoController.cs">
       <SubType>Code</SubType>
@@ -171,6 +172,7 @@
     <Compile Include="Models\InspectorModel.cs" />
     <Compile Include="Models\LocalidadModels.cs" />
     <Compile Include="Models\LugarModel.cs" />
+    <Compile Include="Models\MateriaPModel.cs" />
     <Compile Include="Models\MedioPagoModel.cs" />
     <Compile Include="Models\ProductoModel.cs" />
     <Compile Include="Models\TripulanteModel.cs" />
@@ -1889,6 +1891,10 @@
     <Content Include="Scripts\js\bootstrap.esm.min.js" />
     <Content Include="Scripts\js\bootstrap.js" />
     <Content Include="Scripts\js\bootstrap.min.js" />
+    <Content Include="Views\ActaInsp\Create.aspx" />
+    <Content Include="Views\ActaInsp\Index.aspx" />
+    <Content Include="Views\ActaInsp\Listado.aspx" />
+    <Content Include="Views\ActaInsp\Show.aspx" />
     <Content Include="Views\Banco\Create.aspx" />
     <Content Include="Views\Banco\Index.aspx" />
     <Content Include="Views\Banco\Show.aspx" />
@@ -1916,6 +1922,10 @@
     <Content Include="Views\Lugar\Create.aspx" />
     <Content Include="Views\Lugar\Index.aspx" />
     <Content Include="Views\Lugar\Show.aspx" />
+    <Content Include="Views\MateriaPrima\Create.aspx" />
+    <Content Include="Views\MateriaPrima\Index.aspx" />
+    <Content Include="Views\MateriaPrima\Listado.aspx" />
+    <Content Include="Views\MateriaPrima\Show.aspx" />
     <Content Include="Views\MedioPago\Create.aspx" />
     <Content Include="Views\MedioPago\Index.aspx" />
     <Content Include="Views\MedioPago\Show.aspx" />
@@ -1951,7 +1961,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Views\ActaInsp\" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Content\css\.DS_Store" />
