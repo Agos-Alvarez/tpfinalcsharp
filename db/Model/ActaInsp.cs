@@ -92,7 +92,10 @@ namespace Nautilus.db
         public Campania CampaniaObj
         {
             get {
-                //TODO
+                if (_campania == null && _cod_camp != 0)
+                {
+                    _campania = Campania.FindByKeyStatic(_cod_camp);
+                }
                 return null;
             }
         }
@@ -100,7 +103,10 @@ namespace Nautilus.db
         public Inspector InspectorObj
         {
             get {
-                //TODO
+                if (_inspector == null && _mat_inspector != 0)
+                {
+                    _inspector = Inspector.FindByKeyStatic(_mat_inspector);
+                }
                 return null;
             }
         }
