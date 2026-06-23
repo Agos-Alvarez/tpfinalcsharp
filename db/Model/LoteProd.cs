@@ -47,7 +47,8 @@ namespace Nautilus.db
         public MateriaP MateriaPObj
         {
             get {
-                //TODO
+                if (_materiaP == null && _cod_materia != 0)
+                    _materiaP = MateriaP.FindByKeyStatic(_cod_materia);
                 return null;
             }
         }

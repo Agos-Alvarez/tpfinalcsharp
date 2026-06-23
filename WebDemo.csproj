@@ -101,6 +101,7 @@
     <Compile Include="Controllers\LocalidadController.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Controllers\LoteProdModel.cs" />
     <Compile Include="Controllers\LugarController.cs" />
     <Compile Include="Controllers\MateriaPController.cs" />
     <Compile Include="Controllers\MedioPagoController.cs" />
@@ -171,6 +172,7 @@
     <Compile Include="Models\ClienteModel.cs" />
     <Compile Include="Models\InspectorModel.cs" />
     <Compile Include="Models\LocalidadModels.cs" />
+    <Compile Include="Models\LoteProdModel.cs" />
     <Compile Include="Models\LugarModel.cs" />
     <Compile Include="Models\MateriaPModel.cs" />
     <Compile Include="Models\MedioPagoModel.cs" />
@@ -1919,6 +1921,10 @@
     <Content Include="Views\Localidad\Index.aspx" />
     <Content Include="Views\Localidad\Listado.aspx" />
     <Content Include="Views\Localidad\Show.aspx" />
+    <Content Include="Views\LotesProduccion\Create.aspx" />
+    <Content Include="Views\LotesProduccion\Index.aspx" />
+    <Content Include="Views\LotesProduccion\Listado.aspx" />
+    <Content Include="Views\LotesProduccion\Show.aspx" />
     <Content Include="Views\Lugar\Create.aspx" />
     <Content Include="Views\Lugar\Index.aspx" />
     <Content Include="Views\Lugar\Show.aspx" />

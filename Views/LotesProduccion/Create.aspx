@@ -1,0 +1,47 @@
+<%@ Page Title="" Language="C#" MasterPageFile="~/Views/Shared/SiteApp.Master" Inherits="System.Web.Mvc.ViewPage<WebDemo.Models.LoteProdModel>" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="TitleContent" runat="server">
+    Nuevo Lote de Produccion
+</asp:Content>
+
+<asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h5 class="m-0 font-weight-bold text-primary">
+            <i class="fas fa-industry mr-2"></i>Nuevo Lote de Produccion
+        </h5>
+    </div>
+    <div class="card-body">
+    <% using (Html.BeginForm("Create", "LoteProd", FormMethod.Post)) { %>
+        <%: Html.ValidationSummary("Verificar datos ingresados.") %>
+        <%: Html.HiddenFor(m => m.IsNew) %>
+
+        <div class="form-group row">
+            <label class="col-sm-3 col-form-label"><i class="fas fa-calendar text-primary mr-1"></i>Fecha de procesamiento</label>
+            <div class="col-sm-3">
+                <%: Html.TextBoxFor(m => m.Fecha, "{0:yyyy-MM-dd}", new { @class = "form-control", @type = "date" }) %>
+                <%: Html.ValidationMessageFor(m => m.Fecha, "", new { @class = "text-danger" }) %>
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <label class="col-sm-3 col-form-label"><i class="fas fa-boxes text-primary mr-1"></i>Materia prima</label>
+            <div class="col-sm-6">
+                <%: Html.DropDownListFor(m => m.CodMateria, Model.MateriaPList, "Seleccione materia prima...", new { @class = "form-control" }) %>
+                <%: Html.ValidationMessageFor(m => m.CodMateria, "", new { @class = "text-danger" }) %>
+                <small class="text-muted">Ingreso de materia prima que se va a procesar en este lote.</small>
+            </div>
+        </div>
+
+        <hr />
+        <div class="form-group row">
+            <div class="col-sm-3"></div>
+            <div class="col-sm-5">
+                <a href="/LoteProd/" class="btn btn-secondary"><i class="fas fa-times mr-1"></i>Cancelar</a>
+                <button type="submit" class="btn btn-primary"><i class="fas fa-save mr-1"></i>Guardar</button>
+            </div>
+        </div>
+    <% } %>
+    </div>
+</div>
+</asp:Content>
