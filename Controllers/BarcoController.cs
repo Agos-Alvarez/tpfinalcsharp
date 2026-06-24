@@ -40,6 +40,7 @@ namespace WebDemo.Controllers
         // GET /Barco/Create
         public ActionResult Create()
         {
+            ViewData["TiposList"] = BarcoModel.TiposList;
             var model = new BarcoModel { IsNew = true, Activo = true };
             return View(model);
         }
@@ -49,7 +50,10 @@ namespace WebDemo.Controllers
         public ActionResult Create(BarcoModel model)
         {
             if (!ModelState.IsValid)
+            {
+                ViewData["TiposList"] = BarcoModel.TiposList;
                 return View(model);
+            }
 
             var barco = new Barco();
             barco.Matricula = model.Matricula;
@@ -66,10 +70,11 @@ namespace WebDemo.Controllers
             }
 
             ModelState.AddModelError("", "Error al crear el barco.");
+            ViewData["TiposList"] = BarcoModel.TiposList;
             return View(model);
         }
 
-        // GET /Barco/Show/5  (5 = Matricula)
+        // GET /Barco/Show/5
         public ActionResult Show(int id)
         {
             var barco = Barco.FindByKeyStatic(id);
@@ -87,6 +92,7 @@ namespace WebDemo.Controllers
                 IsNew = false
             };
 
+            ViewData["TiposList"] = BarcoModel.TiposList;
             CargarDatosTripulacion(id);
             return View(model);
         }
@@ -97,6 +103,7 @@ namespace WebDemo.Controllers
         {
             if (!ModelState.IsValid)
             {
+                ViewData["TiposList"] = BarcoModel.TiposList;
                 CargarDatosTripulacion(model.Matricula);
                 return View("Show", model);
             }
@@ -116,6 +123,7 @@ namespace WebDemo.Controllers
             }
 
             ModelState.AddModelError("", "Error al actualizar el barco.");
+            ViewData["TiposList"] = BarcoModel.TiposList;
             CargarDatosTripulacion(model.Matricula);
             return View("Show", model);
         }
@@ -129,7 +137,7 @@ namespace WebDemo.Controllers
                     System.Globalization.CultureInfo.InvariantCulture,
                     System.Globalization.DateTimeStyles.None, out fechaDesde))
             {
-                TempData["Error"] = "Fecha de inicio inválida.";
+                TempData["Error"] = "Fecha de inicio invalida.";
                 return Redirect("/Barco/Show/" + matBarco);
             }
 
@@ -152,7 +160,7 @@ namespace WebDemo.Controllers
             return Redirect("/Barco/Show/" + matBarco);
         }
 
-        // GET /Barco/QuitarTripulante?matBarco=5&cuilTripulante=20-1234-9&fDesde=2025-01-15
+        // GET /Barco/QuitarTripulante
         public ActionResult QuitarTripulante(int matBarco, string cuilTripulante, string fDesde)
         {
             DateTime fechaDesde;
@@ -243,7 +251,6 @@ namespace WebDemo.Controllers
                         "text/csv; charset=utf-8", "barcos.csv");
         }
 
-        // Carga datos de tripulacion en ViewData para la vista Show
         private void CargarDatosTripulacion(int matBarco)
         {
             var asignaciones = BarcoTripulante.FindAllStatic("mat_barco = " + matBarco);

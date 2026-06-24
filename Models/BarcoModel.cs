@@ -69,6 +69,20 @@ namespace WebDemo.Models
         public bool Activo { get; set; }
 
         public bool IsNew { get; set; }
+
+        public static List<SelectListItem> TiposList
+        {
+            get
+            {
+                return new List<SelectListItem>
+                {
+                    new SelectListItem { Value = "1", Text = "Costero (+1 semana si bodega completa)" },
+                    new SelectListItem { Value = "2", Text = "Media distancia (+2 semanas si bodega completa)" },
+                    new SelectListItem { Value = "3", Text = "Aguas lejanas (+1 mes si bodega completa)" },
+                    new SelectListItem { Value = "4", Text = "Altura prolongada (+2 meses si bodega completa)" }
+                };
+            }
+        }
     }
 
     public class BarcoModelViewList
