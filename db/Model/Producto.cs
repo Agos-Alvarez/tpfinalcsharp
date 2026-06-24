@@ -79,7 +79,10 @@ namespace Nautilus.db
         public LoteProd LoteProdObj
         {
             get {
-                //TODO
+                if (_loteProd == null && _cod_lote != 0)
+                {
+                    _loteProd = LoteProd.FindByKeyStatic(_cod_lote);
+                }
                 return null;
             }
         }

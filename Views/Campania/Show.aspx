@@ -81,16 +81,6 @@
                 <%: Html.TextBoxFor(m => m.FFinaliza, "{0:yyyy-MM-dd}", new { @class = "form-control", @type = "date" }) %>
                 <%: Html.ValidationMessageFor(m => m.FFinaliza, "", new { @class = "text-danger" }) %>
             </div>
-            <div class="col-sm-4">
-                <div class="alert alert-info py-2 mb-0" style="font-size:0.85rem;">
-                    <i class="fas fa-info-circle mr-1"></i>
-                    Extension por bodega completa segun tipo de barco:<br/>
-                    <strong>Costero:</strong> +1 sem &bull;
-                    <strong>Media dist.:</strong> +2 sem &bull;
-                    <strong>Aguas lejanas:</strong> +1 mes &bull;
-                    <strong>Altura:</strong> +2 meses
-                </div>
-            </div>
         </div>
 
         <hr />

@@ -1935,8 +1935,10 @@
     <Content Include="Views\MedioPago\Create.aspx" />
     <Content Include="Views\MedioPago\Index.aspx" />
     <Content Include="Views\MedioPago\Show.aspx" />
+    <Content Include="Views\Producto\Create.aspx" />
     <Content Include="Views\Producto\Index.aspx" />
     <Content Include="Views\Producto\Listado.aspx" />
+    <Content Include="Views\Producto\Show.aspx" />
     <Content Include="Views\Tripulante\Create.aspx" />
     <Content Include="Views\Tripulante\Index.aspx" />
     <Content Include="Views\Tripulante\Show.aspx" />

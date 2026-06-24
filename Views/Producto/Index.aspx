@@ -1,11 +1,119 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Views/Shared/SiteApp.Master" Inherits="System.Web.Mvc.ViewPage<dynamic>" %>
+<%@ Page Title="" Language="C#" MasterPageFile="~/Views/Shared/SiteApp.Master" Inherits="System.Web.Mvc.ViewPage<List<WebDemo.Models.ProductoModelViewList>>" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="TitleContent" runat="server">
-	Index
+    Productos
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
+<%
+    var page       = (int)(ViewData["Page"]       ?? 1);
+    var totalPages = (int)(ViewData["TotalPages"] ?? 1);
+    var total      = (int)(ViewData["Total"]      ?? 0);
+%>
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800"><i class="fas fa-box text-primary mr-2"></i>Productos</h1>
+    <div>
+        <a href="/Producto/Listado" class="btn btn-success shadow-sm mr-2">
+            <i class="fas fa-list fa-sm mr-1"></i>Listado avanzado
+        </a>
+        <a href="/Producto/Create" class="btn btn-primary shadow-sm">
+            <i class="fas fa-plus fa-sm mr-1"></i>Nuevo producto
+        </a>
+    </div>
+</div>
 
-    <h2>Producto</h2>
-
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Listado de Productos</h6>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered mb-0">
+                <thead class="thead-light">
+                    <tr>
+                        <th>Cod.</th>
+                        <th>Descripcion</th>
+                        <th>Lote</th>
+                        <th class="text-right">Precio</th>
+                        <th class="text-center">Stock</th>
+                        <th class="text-center">Disponible</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (Model != null && Model.Count > 0) { %>
+                    <% foreach (var item in Model) { %>
+                    <tr>
+                        <td><%: item.Codigo %></td>
+                        <td><%: item.Descripcion %></td>
+                        <td><%: item.Lote %></td>
+                        <td class="text-right">$ <%: item.Precio.ToString("N2") %></td>
+                        <td class="text-center"><%: item.Stock %></td>
+                        <td class="text-center">
+                            <% if (item.Disponible) { %>
+                                <span class="badge badge-success">Si</span>
+                            <% } else { %>
+                                <span class="badge badge-secondary">No</span>
+                            <% } %>
+                        </td>
+                        <td class="text-center">
+                            <a href="/Producto/Show?codigo=<%: item.Codigo %>" class="btn btn-info btn-sm" title="Editar">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    <% } %>
+                    <% } else { %>
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">
+                            <i class="fas fa-inbox fa-2x d-block mb-2"></i>No hay productos registrados
+                        </td>
+                    </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+        <div class="d-flex flex-wrap align-items-center justify-content-between mt-3">
+            <div class="text-muted small">
+                <i class="fas fa-info-circle mr-1"></i>
+                Total: <%= total %> producto(s) - Pagina <%= page %> de <%= totalPages %>
+            </div>
+            <% if (totalPages > 1) { %>
+            <nav>
+                <ul class="pagination pagination-sm mb-0">
+                    <li class="page-item <%= page <= 1 ? "disabled" : "" %>">
+                        <a class="page-link" href="/Producto/?page=1"><i class="fas fa-angle-double-left"></i></a>
+                    </li>
+                    <li class="page-item <%= page <= 1 ? "disabled" : "" %>">
+                        <a class="page-link" href="/Producto/?page=<%= page - 1 %>"><i class="fas fa-angle-left"></i></a>
+                    </li>
+                    <%
+                        int from = Math.Max(1, page - 2);
+                        int to   = Math.Min(totalPages, page + 2);
+                        for (int p = from; p <= to; p++) { %>
+                    <li class="page-item <%= p == page ? "active" : "" %>">
+                        <a class="page-link" href="/Producto/?page=<%= p %>"><%= p %></a>
+                    </li>
+                    <% } %>
+                    <li class="page-item <%= page >= totalPages ? "disabled" : "" %>">
+                        <a class="page-link" href="/Producto/?page=<%= page + 1 %>"><i class="fas fa-angle-right"></i></a>
+                    </li>
+                    <li class="page-item <%= page >= totalPages ? "disabled" : "" %>">
+                        <a class="page-link" href="/Producto/?page=<%= totalPages %>"><i class="fas fa-angle-double-right"></i></a>
+                    </li>
+                </ul>
+            </nav>
+            <% } %>
+        </div>
+    </div>
+</div>
+<script src="../../Content/js/sweetalert2.js"></script>
+<script type="text/javascript">
+    <% if (TempData["Success"] != null) { %>
+    window.setTimeout(function () {
+        Swal.fire({ type: "success", title: "Exito", text: "<%: TempData["Success"] %>",
+            confirmButtonColor: "#4e73df", timer: 3000, timerProgressBar: true });
+    }, 100);
+    <% } %>
+</script>
 </asp:Content>
