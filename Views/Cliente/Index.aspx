@@ -32,14 +32,15 @@
                         <th>Direccion</th>
                         <th>Localidad</th>
                         <th>Celular</th>
+                        <th class="text-center">Tipo</th>
                         <th class="text-center">Acciones</th>
                     </tr>
                 </thead>
                 <tbody>
                     <% if (Model != null && Model.Count > 0)
-                       {
-                           foreach (var item in Model)
-                           { %>
+                        {
+                            foreach (var item in Model)
+                            { %>
                     <tr>
                         <td><%: item.Cuil %></td>
                         <td><%: item.RazonSocial %></td>
@@ -48,16 +49,23 @@
                         <td><%: item.Localidad %></td>
                         <td><%: item.Celular %></td>
                         <td class="text-center">
-                            <a href="/Cliente/Show?cuil=<%: item.Cuil %>" class="btn btn-info btn-sm" title="Editar"><i class="fas fa-edit"></i></a>
-                            <a href="#" class="btn btn-danger btn-sm" title="Eliminar" onclick="return confirm('¿Eliminar cliente?');"><i class="fas fa-trash"></i></a>
-                        </td>
-                    </tr>
-                    <%     }
-                       }
-                       else
-                       { %>
+                           <% if (item.Mayorista)
+                               { %>
+                                <span class="badge badge-success">Mayorista</span>
+                            <%} else { %>
+                                <span class = "badge badge-secondary">Minorista</span>
+                            <% } %>
+                         </td>
+                            <td class="text-center">
+                                <a href="/Cliente/Show?cuil=<%: item.Cuil %>" class="btn btn-info btn-sm" title="Editar"><i class="fas fa-edit"></i></a>
+                                <a href="#" class="btn btn-danger btn-sm" title="Eliminar" onclick="return confirm('¿Eliminar cliente?');"><i class="fas fa-trash"></i></a>
+                            </td>
+                        </tr>
+                        <%   }
+
+                         } else { %>
                     <tr>
-                        <td colspan="7" class="text-center text-muted py-4">
+                        <td colspan="8" class="text-center text-muted py-4">
                             <i class="fas fa-inbox fa-2x d-block mb-2"></i>No hay clientes registrados
                         </td>
                     </tr>

@@ -1,4 +1,4 @@
-<%@ Page Title="" Language="C#" MasterPageFile="~/Views/Shared/SiteApp.Master" Inherits="System.Web.Mvc.ViewPage<List<WebDemo.Models.ClienteModelViewList>>" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Views/Shared/SiteApp.Master" Inherits="System.Web.Mvc.ViewPage<List<WebDemo.Models.ClienteModelViewList>>" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="TitleContent" runat="server">
 	Listado de Clientes
@@ -79,6 +79,7 @@
                             </a>
                         </th>
                         <% } %>
+                        <th class="text-center">Tipo</th>
                         <th class="text-center" style="width:100px;">Acciones</th>
                     </tr>
                 </thead>
@@ -94,6 +95,9 @@
                         <td><%: item.Direccion %></td>
                         <td><%: item.Localidad %></td>
                         <td><%: item.Celular %></td>
+                        <td class="text-center">
+                            <% if (item.Mayorista) { %><span class="badge badge-primary">Mayorista</span><% } else { %><span class="badge badge-secondary">Minorista</span><% } %>
+                        </td>
                         <td class="text-center">
                             <a href="/Cliente/Show?cuil=<%: item.Cuil %>" class="btn btn-info btn-sm" title="Editar"><i class="fas fa-edit"></i></a>
                         </td>

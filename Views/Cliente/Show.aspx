@@ -67,6 +67,14 @@
             </div>
         </div>
 
+       <div class="form-group row">
+            <label class="col-sm-3 col-form-label"><i class="fas fa-users text-primary mr-1"></i>Tipo de cliente</label>
+            <div class="col-sm-5 d-flex align-items-center">
+                <%: Html.CheckBoxFor(m => m.Mayorista, new { @id = "chkMayorista" }) %>
+                <label for="chkMayorista" class="mb-0 ml-2 text-muted" style="font-size:0.9rem;">Es cliente mayorista (distribuidor, industria, institucional)</label>
+             </div>
+        </div>
+
         <hr />
         <div class="form-group row">
             <div class="col-sm-3"></div>

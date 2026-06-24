@@ -8,7 +8,7 @@ using System.ComponentModel;
 using Nautilus.db;
 using System.Web.Mvc;
 namespace WebDemo.Models
-{    
+{
     [AttributeUsage(AttributeTargets.Class, AllowMultiple = true, Inherited = true)]
     public sealed class UniqueCuilAttribute : ValidationAttribute
     {
@@ -49,23 +49,23 @@ namespace WebDemo.Models
             {
                 cli = Cliente.FindByKeyStatic(cuilCheck);
                 if (cli != null)
-                    return false;                
-            }            
-            return true;            
+                    return false;
+            }
+            return true;
         }
     }
 
-    [UniqueCuil("Cuil", ErrorMessage = "Debe ingresar cuil unico.")]    
+    [UniqueCuil("Cuil", ErrorMessage = "Debe ingresar cuil unico.")]
     public class ClienteModel
-    {        
+    {
         [Required]
         [DisplayName("Cuil")]
         public string Cuil { get; set; }
-        
+
         [Required]
         [DisplayName("Razon Social")]
         public string RazonSocial { get; set; }
-        
+
         [DisplayName("Direccion")]
         public string Direccion { get; set; }
 
@@ -73,13 +73,16 @@ namespace WebDemo.Models
         public int CodPostal { get; set; }
 
         public List<SelectListItem> LocalidadesList { get; set; }
-        
+
         [DisplayName("Email")]
         public string Email { get; set; }
-        
+
         [DisplayName("Celular")]
         public string Celular { get; set; }
 
+
+        [System.ComponentModel.DisplayName("Tipo de cliente")]
+        public bool Mayorista { get; set; }
 
         public bool IsNew { get; set; }
     }
@@ -122,16 +125,17 @@ namespace WebDemo.Models
         }
     }
     public class ClienteModelViewList
-    {        
-        public string Cuil { get; set; }        
+    {
+        public string Cuil { get; set; }
         public string RazonSocial { get; set; }
-        public string Email { get; set; }        
+        public string Email { get; set; }
         public string Direccion { get; set; }
         public string Localidad { get; set; }
         public string Celular { get; set; }
+        public bool Mayorista { get; set; }
     }
     public class DataTableCliente
     {
         public List<ClienteModelViewList> data { get; set; }
-    }   
+    }
 }

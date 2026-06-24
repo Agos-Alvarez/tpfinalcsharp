@@ -11,8 +11,6 @@ namespace WebDemo.Controllers
 {
     public class ClienteController : Controller
     {
-        //
-        // GET: /Cliente/
         public ActionResult Index(int page = 1, int pageSize = 10)
         {
             var all = Cliente.FindAllStatic();
@@ -24,42 +22,61 @@ namespace WebDemo.Controllers
             var model = all
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize)
-                .Select(e => new ClienteModelViewList { Localidad = e.LocalidadObj.Nombre, RazonSocial = e.RazonSocial, Email = e.Email, Celular = e.Celular, Cuil = e.Cuil, Direccion = e.Direccion }).ToList();
+                .Select(e => new ClienteModelViewList
+                {
+                    Localidad = e.LocalidadObj != null ? e.LocalidadObj.Nombre : "",
+                    RazonSocial = e.RazonSocial,
+                    Email = e.Email,
+                    Celular = e.Celular,
+                    Cuil = e.Cuil,
+                    Direccion = e.Direccion,
+                    Mayorista = e.Mayorista
+                }).ToList();
 
             ViewData["Page"] = page;
             ViewData["TotalPages"] = totalPages;
             ViewData["Total"] = total;
-
             return View(model);
-        }        
+        }
+
         public ActionResult Create()
-        {            
+        {
             var model = new ClienteModel();
             model.LocalidadesList = LocalidadStatic.GetListado();
             model.IsNew = true;
             return View(model);
         }
-        
+
         public ActionResult Show(string cuil)
-        {            
+        {
             var cli = Cliente.FindByKeyStatic(cuil);
             if (cli == null)
                 return Redirect("/Cliente");
-            var model = new ClienteModel { Cuil = cli.Cuil,RazonSocial = cli.RazonSocial,Celular=cli.Celular,Direccion=cli.Direccion, CodPostal=cli.CodPostal, Email=cli.Email,
-                                           LocalidadesList = LocalidadStatic.GetListado()};
-            
+
+            var model = new ClienteModel
+            {
+                Cuil = cli.Cuil,
+                RazonSocial = cli.RazonSocial,
+                Celular = cli.Celular,
+                Direccion = cli.Direccion,
+                CodPostal = cli.CodPostal,
+                Email = cli.Email,
+                Mayorista = cli.Mayorista,
+                LocalidadesList = LocalidadStatic.GetListado()
+            };
+
             var facturas = Factura.FindAllStatic("cuil_cliente='" + cuil + "'");
             ViewData["Facturas"] = facturas;
-
             return View(model);
         }
+
         [HttpPost]
-        public ActionResult Create(ClienteModel model)        
+        public ActionResult Create(ClienteModel model)
         {
-            model.LocalidadesList = LocalidadStatic.GetListado();            
+            model.LocalidadesList = LocalidadStatic.GetListado();
             if (!ModelState.IsValid)
                 return View(model);
-            
+
             Cliente cli = new Cliente
             {
                 Cuil = model.Cuil,
@@ -67,6 +84,7 @@ namespace WebDemo.Controllers
                 Direccion = model.Direccion,
                 CodPostal = model.CodPostal,
                 Email = model.Email,
+                Mayorista = model.Mayorista,
                 Celular = model.Celular
             };
 
@@ -77,19 +95,22 @@ namespace WebDemo.Controllers
             }
 
             ModelState.AddModelError("", "Error al crear el cliente.");
-            return View(model);            
+            return View(model);
         }
+
         [HttpPost]
         public ActionResult Update(ClienteModel model)
         {
             model.LocalidadesList = LocalidadStatic.GetListado();
             if (!ModelState.IsValid)
                 return View(model);
+
             Cliente cli = Cliente.FindByKeyStatic(model.Cuil);
             cli.RazonSocial = model.RazonSocial;
             cli.Direccion = model.Direccion;
             cli.CodPostal = model.CodPostal;
             cli.Email = model.Email;
+            cli.Mayorista = model.Mayorista;
             cli.Celular = model.Celular;
 
             if (cli.SaveObj())
@@ -97,14 +118,18 @@ namespace WebDemo.Controllers
                 TempData["Success"] = "Cliente actualizado correctamente.";
                 return Redirect("/Cliente");
             }
+
             ModelState.AddModelError("", "Error al actualizar el cliente.");
-            return View(model);            
+            return View(model);
         }
+
         public ActionResult ClienteError()
         {
-            return View(); 
+            return View();
         }
-        public ActionResult Listado(string search, string sortField, string sortDir, int page = 1, int pageSize = 10)
+
+        public ActionResult Listado(string search, string sortField, string sortDir,
+                                    int page = 1, int pageSize = 10)
         {
             var clientes = Cliente.FindAllStatic();
 
@@ -146,14 +171,15 @@ namespace WebDemo.Controllers
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize)
                 .Select(e => new ClienteModelViewList
-            {
-                Localidad = e.LocalidadObj != null ? e.LocalidadObj.Nombre : "",
-                RazonSocial = e.RazonSocial,
-                Email = e.Email,
-                Celular = e.Celular,
-                Cuil = e.Cuil,
-                Direccion = e.Direccion
-            }).ToList();
+                {
+                    Localidad = e.LocalidadObj != null ? e.LocalidadObj.Nombre : "",
+                    RazonSocial = e.RazonSocial,
+                    Email = e.Email,
+                    Celular = e.Celular,
+                    Cuil = e.Cuil,
+                    Direccion = e.Direccion,
+                    Mayorista = e.Mayorista
+                }).ToList();
 
             ViewData["Search"] = search;
             ViewData["SortField"] = sortField;
@@ -162,7 +188,6 @@ namespace WebDemo.Controllers
             ViewData["PageSize"] = pageSize;
             ViewData["TotalPages"] = totalPages;
             ViewData["Total"] = total;
-
             return View(model);
         }
 
@@ -200,19 +225,21 @@ namespace WebDemo.Controllers
             }
 
             var csv = new System.Text.StringBuilder();
-            csv.AppendLine("Cuil;Razon Social;Email;Direccion;Localidad;Celular");
+            csv.AppendLine("Cuil;Razon Social;Email;Direccion;Localidad;Celular;Tipo");
             foreach (var c in clientes)
             {
-                csv.AppendFormat("{0};{1};{2};{3};{4};{5}\r\n",
+                csv.AppendFormat("{0};{1};{2};{3};{4};{5};{6}\r\n",
                     EscapeCsv(c.Cuil),
                     EscapeCsv(c.RazonSocial),
                     EscapeCsv(c.Email),
                     EscapeCsv(c.Direccion),
                     EscapeCsv(c.LocalidadObj != null ? c.LocalidadObj.Nombre : ""),
-                    EscapeCsv(c.Celular));
+                    EscapeCsv(c.Celular),
+                    c.Mayorista ? "Mayorista" : "Minorista");
             }
 
-            return File(System.Text.Encoding.UTF8.GetPreamble().Concat(System.Text.Encoding.UTF8.GetBytes(csv.ToString())).ToArray(),
+            return File(System.Text.Encoding.UTF8.GetPreamble()
+                .Concat(System.Text.Encoding.UTF8.GetBytes(csv.ToString())).ToArray(),
                 "text/csv; charset=utf-8", "clientes.csv");
         }
 
@@ -224,7 +251,19 @@ namespace WebDemo.Controllers
 
         public ActionResult Listar()
         {
-            var datatable = new DataTableCliente { data = Cliente.FindAllStatic().Select(e => new ClienteModelViewList { Localidad = e.LocalidadObj.Nombre,  RazonSocial = e.RazonSocial, Email = e.Email, Celular = e.Celular, Cuil = e.Cuil, Direccion = e.Direccion }).ToList() };
+            var datatable = new DataTableCliente
+            {
+                data = Cliente.FindAllStatic().Select(e => new ClienteModelViewList
+                {
+                    Localidad = e.LocalidadObj != null ? e.LocalidadObj.Nombre : "",
+                    RazonSocial = e.RazonSocial,
+                    Email = e.Email,
+                    Celular = e.Celular,
+                    Cuil = e.Cuil,
+                    Direccion = e.Direccion,
+                    Mayorista = e.Mayorista
+                }).ToList()
+            };
             return Content(JsonConvert.SerializeObject(datatable));
         }
     }
