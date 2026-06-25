@@ -46,7 +46,10 @@
                         <td><%: item.Telefono %></td>
                         <td class="text-center">
                             <a href="/Banco/Show/<%: item.Codigo %>" class="btn btn-info btn-sm" title="Editar"><i class="fas fa-edit"></i></a>
-                            <a href="#" class="btn btn-danger btn-sm" title="Eliminar" onclick="return confirm('¿Eliminar banco?');"><i class="fas fa-trash"></i></a>
+                            <form method="post" action="/Banco/Delete" style="display:inline" class="delete-form">
+                                <input type="hidden" name="codigo" value="<%: item.Codigo %>" />
+                                <button type="button" class="btn btn-danger btn-sm btn-delete-banco" title="Eliminar"><i class="fas fa-trash"></i></button>
+                            </form>
                         </td>
                     </tr>
                     <%     }

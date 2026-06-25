@@ -127,7 +127,20 @@ namespace WebDemo.Controllers
             CargarDatosTripulacion(model.Matricula);
             return View("Show", model);
         }
-
+        //POST /Barco/Eliminar 
+        [HttpPost]
+        public ActionResult Delete(int matricula)
+        {
+            var barco = Barco.FindByKeyStatic(matricula);
+            if (barco != null)
+            {
+                if (barco.DeleteObj())
+                    TempData["Success"] = "Barco eliminado correctamente.";
+                else
+                    TempData["Error"] = "No se puede eliminar el barco porque tiene registros asociados.";
+            }
+            return Redirect("/Barco");
+        }
         // POST /Barco/AsignarTripulante
         [HttpPost]
         public ActionResult AsignarTripulante(int matBarco, string cuilTripulante, string fDesde, string fHasta)
