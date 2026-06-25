@@ -1,4 +1,13 @@
+<<<<<<< HEAD
 cat > .gitignore << 'EOF'
+=======
+[Bb]in/
+[Oo]bj/
+packages/
+.vs/
+*.user
+*.suo
+>>>>>>> fc03ee06dfc0c5736eb27ac12da109c485c71878
 *.o
 *.exe
 *.zip
@@ -6,6 +15,7 @@ cat > .gitignore << 'EOF'
 *.chm
 *.png
 *.log
+<<<<<<< HEAD
 [Bb]in/
 [Oo]bj/
 packages/
@@ -13,5 +23,8 @@ packages/
 *.user
 *.suo
 Web.config
+=======
+web.config
+>>>>>>> fc03ee06dfc0c5736eb27ac12da109c485c71878
 Views/Web.config
 EOF

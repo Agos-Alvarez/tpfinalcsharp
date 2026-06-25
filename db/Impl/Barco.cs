@@ -53,5 +53,10 @@ namespace Nautilus.db
         {
             return ORMDB<Barco>.FindbyKey(key);
         }
+
+        public bool DeleteObj()
+        {
+            return ORMDB<Barco>.DeleteObject(this);
+        }
     }
 }

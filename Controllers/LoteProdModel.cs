@@ -164,6 +164,19 @@ namespace WebDemo.Controllers
             return View("~/Views/LotesProduccion/Listado.aspx", model);
         }
 
+        [HttpPost]
+        public ActionResult Delete(int codigo)
+        {
+            var obj = LoteProd.FindByKeyStatic(codigo);  // cambiar Banco por la clase correspondiente
+            if (obj != null)
+            {
+                if (obj.DeleteObj())
+                    TempData["Success"] = "Eliminado correctamente.";
+                else
+                    TempData["Error"] = "No se puede eliminar porque tiene registros asociados.";
+            }
+            return Redirect("/LoteProd");  
+        }
         public ActionResult ExportarListado(string search, string sortField, string sortDir)
         {
             var lista = LoteProd.FindAllStatic().OrderByDescending(l => l.Fecha).ToList();

@@ -36,8 +36,11 @@ namespace Nautilus.db
             if (compara != null)
                 lista.Sort(compara);
             return lista;
-        }        
-
+        }
+        public bool DeleteObj()
+        {
+            return ORMDB<LoteProd>.DeleteObject(this);  
+        }
         public static LoteProd FindByKeyStatic(params object[] key)
         {
             return ORMDB<LoteProd>.FindbyKey(key);
