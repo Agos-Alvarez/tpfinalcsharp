@@ -1,3 +1,9 @@
+[Bb]in/
+[Oo]bj/
+packages/
+.vs/
+*.user
+*.suo
 *.o
 *.exe
 *.zip
@@ -6,3 +12,5 @@
 *.png
 *.log
 web.config
+Views/Web.config
+EOF
