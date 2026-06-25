@@ -101,6 +101,23 @@
 </div>
 <script src="/Content/js/sweetalert2.js"></script>
 <script type="text/javascript">
+    document.querySelectorAll('.btn-delete-lugar').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var form = this.closest('form.delete-form');
+            Swal.fire({
+                title: '¿Eliminar lugar?',
+                text: 'Esta accion no se puede deshacer.',
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#e74a3b',
+                cancelButtonColor: '#858796',
+                confirmButtonText: 'S&iacute;, eliminar',
+                cancelButtonText: 'Cancelar'
+            }).then(function (result) {
+                if (result.value) form.submit();
+            });
+        });
+    });
     <% if (TempData["Success"] != null) { %>
     window.setTimeout(function () {
         Swal.fire({
