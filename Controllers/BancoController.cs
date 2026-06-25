@@ -105,6 +105,20 @@ namespace WebDemo.Controllers
             ModelState.AddModelError("", "Error al actualizar el banco.");
             return View("Show", model);
         }
+        // POST /Banco/Eliminar
+        [HttpPost]
+        public ActionResult Delete(int codigo)
+        {
+            var banco = Banco.FindByKeyStatic(codigo);
+            if (banco != null)
+            {
+                if (banco.DeleteObj())
+                    TempData["Success"] = "Banco eliminado correctamente.";
+                else
+                    TempData["Error"] = "No se puede eliminar el banco porque tiene registros asociados.";
+            }
+            return Redirect("/Banco");
+        }
 
         // GET /Banco/Listado
         public ActionResult Listado(string search, string sortField, string sortDir,
