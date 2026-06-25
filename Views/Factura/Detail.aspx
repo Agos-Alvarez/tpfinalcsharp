@@ -8,8 +8,8 @@
 
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
 <%
-    var fact = ViewData["Factura"] as Factura;
-    var detalles = ViewData["Detalles"] as List<DetalleFactura>;
+    var fact     = ViewData["Factura"]   as Factura;
+    var detalles = ViewData["Detalles"]  as List<DetalleFactura>;
     var productos = ViewData["Productos"] as List<Producto>;
 %>
 
@@ -62,14 +62,11 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <% if (detalles != null && detalles.Count > 0)
-                       {
+                    <% if (detalles != null && detalles.Count > 0) {
                            float total = 0;
-                           foreach (var d in detalles)
-                           {
+                           foreach (var d in detalles) {
                                float subtotal = d.PrecioUnit * d.Cantidad;
-                               total += subtotal;
-                    %>
+                               total += subtotal; %>
                     <tr>
                         <td class="text-center"><%= d.Renglon %></td>
                         <td><%= d.ProductoObj != null ? d.ProductoObj.Descripcion : "Producto #" + d.CodProducto %></td>
@@ -77,14 +74,12 @@
                         <td class="text-right"><%= d.Cantidad %></td>
                         <td class="text-right">$ <%= subtotal.ToString("N2") %></td>
                     </tr>
-                    <%     } %>
+                    <% } %>
                     <tr class="font-weight-bold">
                         <td colspan="4" class="text-right">Total</td>
                         <td class="text-right">$ <%= total.ToString("N2") %></td>
                     </tr>
-                    <% }
-                       else
-                       { %>
+                    <% } else { %>
                     <tr>
                         <td colspan="5" class="text-center text-muted py-4">
                             <i class="fas fa-inbox fa-2x d-block mb-2"></i>Sin detalle
@@ -94,22 +89,24 @@
                 </tbody>
             </table>
         </div>
-        
+
         <hr class="my-4">
         <h6 class="font-weight-bold text-primary mb-3"><i class="fas fa-plus mr-1"></i>Agregar Producto</h6>
         <form method="post" action="/Factura/AddDetalle" class="bg-light p-3 rounded border">
-            <input type="hidden" name="nro_fact" value="<%= fact.Nro %>" />
+            <input type="hidden" name="nro_fact"   value="<%= fact.Nro %>" />
             <input type="hidden" name="serie_fact" value="<%= fact.Serie %>" />
             <input type="hidden" name="letra_fact" value="<%= fact.Letra %>" />
 
             <div class="form-row align-items-end">
                 <div class="col-md-5 mb-2">
                     <label class="small font-weight-bold">Producto</label>
-                    <select name="cod_producto" class="form-control form-control-sm" required>
+                    <select name="cod_producto" id="selProducto" class="form-control form-control-sm" required onchange="autocompletarPrecio(this)">
                         <option value="">Seleccione un producto...</option>
                         <% if (productos != null) {
                             foreach (var p in productos) { %>
-                                <option value="<%= p.Codigo %>"><%= p.Descripcion %></option>
+                        <option value="<%= p.Codigo %>" data-precio="<%= p.Precio.ToString("F2", System.Globalization.CultureInfo.InvariantCulture) %>">
+                            <%= p.Descripcion %> - $ <%= p.Precio.ToString("N2") %>
+                        </option>
                         <% } } %>
                     </select>
                 </div>
@@ -119,21 +116,22 @@
                         <div class="input-group-prepend">
                             <span class="input-group-text">$</span>
                         </div>
-                        <input type="number" step="0.01" name="precio_unit" class="form-control" required />
+                        <input type="number" step="0.01" name="precio_unit" id="inputPrecio" class="form-control" required />
                     </div>
                 </div>
                 <div class="col-md-2 mb-2">
                     <label class="small font-weight-bold">Cantidad</label>
-                    <input type="number" name="cantidad" class="form-control form-control-sm" min="1" required />
+                    <input type="number" name="cantidad" class="form-control form-control-sm" min="1" value="1" required />
                 </div>
                 <div class="col-md-3 mb-2">
-                    <button type="submit" class="btn btn-success btn-sm btn-block">
-                        <i class="fas fa-check mr-1"></i>Añadir Renglón
+                    <label class="small font-weight-bold">&nbsp;</label>
+                    <button type="submit" class="btn btn-success btn-sm btn-block d-block">
+                        <i class="fas fa-check mr-1"></i>Agregar Renglon
                     </button>
                 </div>
             </div>
         </form>
-        </div>
+    </div>
 </div>
 
 <% } else { %>
@@ -143,4 +141,36 @@
     </div>
 </div>
 <% } %>
+
+<script src="/Content/js/sweetalert2.js"></script>
+<script type="text/javascript">
+    function autocompletarPrecio(sel) {
+        var opt = sel.options[sel.selectedIndex];
+        var precio = opt.getAttribute("data-precio");
+        document.getElementById("inputPrecio").value = precio ? precio : "";
+    }
+    <% if (TempData["Success"] != null) { %>
+    window.setTimeout(function () {
+        Swal.fire({
+            type: "success",
+            title: "Exito",
+            text: "<%: TempData["Success"] %>",
+            confirmButtonColor: "#4e73df",
+            timer: 3000,
+            timerProgressBar: true
+        });
+    }, 100);
+    <% } %>
+    <% if (TempData["Error"] != null) { %>
+    window.setTimeout(function () {
+        Swal.fire({
+            type: "error",
+            title: "Error",
+            text: "<%: TempData["Error"] %>",
+            confirmButtonColor: "#e74a3b",
+            confirmButtonText: "Cerrar"
+        });
+    }, 100);
+    <% } %>
+</script>
 </asp:Content>

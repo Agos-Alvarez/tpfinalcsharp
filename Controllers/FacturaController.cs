@@ -15,15 +15,11 @@ namespace WebDemo.Controllers
             string criterio = null;
             if (!string.IsNullOrEmpty(cuil))
                 criterio = "cuil_cliente='" + cuil + "'";
-            // acceder al modelo para recuperar la informacion
             var facturas = Factura.FindAllStatic(criterio);
             var clientes = Cliente.FindAllStatic();
-
-            // resguardar en el diccionario de intercambio con la pagina visual
             ViewData["Facturas"] = facturas;
             ViewData["CuilFiltro"] = cuil;
             ViewData["Clientes"] = clientes;
-            // mostrar la pagina.
             return View();
         }
 
@@ -35,12 +31,12 @@ namespace WebDemo.Controllers
 
             var fact = facturas[0];
             var detalles = DetalleFactura.FindAllStatic("nro_fact=" + nro + " and serie_fact=" + serie + " and letra_fact='" + letra + "'");
-            // resguardar en el diccionario de intercambio con la pagina visual
             ViewData["Productos"] = Producto.FindAllStatic();
             ViewData["Factura"] = fact;
             ViewData["Detalles"] = detalles;
             return View();
         }
+
         public ActionResult Show(int nro, int serie, string letra)
         {
             var facturas = Factura.FindAllStatic("nro=" + nro + " and serie=" + serie + " and letra='" + letra + "'");
@@ -80,9 +76,8 @@ namespace WebDemo.Controllers
         public ActionResult Create(FacturaModel model)
         {
             if (!ModelState.IsValid)
-            {
                 return View(CargarListas(model));
-            }
+
             var nuevaFactura = new Factura
             {
                 Nro = model.Nro,
@@ -92,22 +87,41 @@ namespace WebDemo.Controllers
                 CuilCliente = model.CuilCliente,
                 CodMpago = model.CodMpago
             };
+
             if (nuevaFactura.SaveObj())
-            {
                 return Redirect("/Factura/Detail?nro=" + model.Nro + "&serie=" + model.Serie + "&letra=" + model.Letra);
-            }
+
             ModelState.AddModelError("", "Error interno al guardar la factura en la base de datos.");
             return View(CargarListas(model));
         }
+
         [HttpPost]
-        public ActionResult AddDetalle(int nro_fact, int serie_fact, string letra_fact, int cod_producto, int cantidad, float precio_unit)
+        public ActionResult AddDetalle(int nro_fact, int serie_fact, string letra_fact,
+                                       int cod_producto, int cantidad, float? precio_unit)
         {
-            var detallesActuales = DetalleFactura.FindAllStatic("nro_fact=" + nro_fact + " and serie_fact=" + serie_fact + " and letra_fact='" + letra_fact + "'");
+            string redirectUrl = "/Factura/Detail?nro=" + nro_fact + "&serie=" + serie_fact + "&letra=" + letra_fact;
+
+            // Validar que el producto exista
+            var producto = Producto.FindByKeyStatic(cod_producto);
+            if (producto == null)
+            {
+                TempData["Error"] = "Producto no encontrado.";
+                return Redirect(redirectUrl);
+            }
+
+            // Validar stock suficiente
+            if (cantidad > (int)producto.Stock)
+            {
+                TempData["Error"] = "Stock insuficiente. Disponible: " + (int)producto.Stock + " unidades.";
+                return Redirect(redirectUrl);
+            }
+
+            // Calcular proximo renglon
+            var detallesActuales = DetalleFactura.FindAllStatic("nro_fact=" + nro_fact +
+                " and serie_fact=" + serie_fact + " and letra_fact='" + letra_fact + "'");
             int proximoRenglon = 1;
             if (detallesActuales != null && detallesActuales.Count > 0)
-            {
                 proximoRenglon = detallesActuales.Max(d => d.Renglon) + 1;
-            }
 
             var nuevoDetalle = new DetalleFactura
             {
@@ -117,10 +131,23 @@ namespace WebDemo.Controllers
                 Renglon = proximoRenglon,
                 CodProducto = cod_producto,
                 Cantidad = cantidad,
-                PrecioUnit = precio_unit
+                PrecioUnit = precio_unit ?? 0
             };
-            nuevoDetalle.SaveObj();
-            return Redirect("/Factura/Detail?nro=" + nro_fact + "&serie=" + serie_fact + "&letra=" + letra_fact);
+
+            if (nuevoDetalle.SaveObj())
+            {
+                // Descontar del stock
+                producto.Stock -= cantidad;
+                producto.SetIsObjFromDB();
+                producto.SaveObj();
+                TempData["Success"] = "Renglon agregado correctamente.";
+            }
+            else
+            {
+                TempData["Error"] = "Error al guardar el renglon.";
+            }
+
+            return Redirect(redirectUrl);
         }
     }
 }
