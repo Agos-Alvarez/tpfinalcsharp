@@ -121,7 +121,23 @@ namespace WebDemo.Controllers
 
             ModelState.AddModelError("", "Error al actualizar el cliente.");
             return View(model);
+
         }
+
+            [HttpPost]
+            public ActionResult Delete(string cuil)
+            {
+                Cliente cli = Cliente.FindByKeyStatic(cuil);
+                if (cli != null)
+                {
+                    if (cli.DeleteObj())
+                        TempData["Success"] = "Cliente eliminado correctamente.";
+                    else
+                        TempData["Error"] = "No se puede eliminar el cliente porque tiene facturas asociadas.";
+                }
+                return Redirect("/Cliente");
+            }
+        
 
         public ActionResult ClienteError()
         {

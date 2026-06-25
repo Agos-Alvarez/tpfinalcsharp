@@ -14,6 +14,7 @@
 %>
 <div class="d-sm-flex align-items-center justify-content-between mb-4">
     <h1 class="h3 mb-0 text-gray-800"><i class="fas fa-file-invoice text-primary mr-2"></i>Facturaci&oacute;n</h1>
+    <a href="/Factura/Create" class="btn btn-primary shadow-sm"><i class="fas fa-plus fa-sm text-white-50 mr-1"></i>Nueva Factura</a>
 </div>
 
 <div class="card shadow mb-4">

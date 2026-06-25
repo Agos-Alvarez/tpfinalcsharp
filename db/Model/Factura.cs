@@ -76,7 +76,10 @@ namespace Nautilus.db
         public Cliente ClienteObj
         {
             get {
-                //TODO
+                if (_cliente == null &&  !string.IsNullOrEmpty(_cuil_cliente))
+                {
+                    _cliente = ORMDB<Cliente>.FindbyKey(_cuil_cliente);
+                }
                 return null;
             }
         }
@@ -84,7 +87,10 @@ namespace Nautilus.db
         public MedioPago MedioPagoObj
         {
             get {
-                //TODO
+                if (_medioPago == null && _cod_mpago > 0)
+                {
+                    _medioPago = ORMDB<MedioPago>.FindbyKey(_cod_mpago);
+                }
                 return null;
             }
         }

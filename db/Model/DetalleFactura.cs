@@ -79,7 +79,8 @@ namespace Nautilus.db
         public Producto ProductoObj
         {
             get {
-                //TODO
+                if (this._producto == null && this._cod_producto != 0)
+                    this._producto = ORMDB<Producto>.FindbyKey(_cod_producto);
                 return null;
             }
         }

@@ -221,5 +221,10 @@ namespace Nautilus.db
                 return false;
             }
         }
+
+        internal static Producto FindbyKeyEstatic(int cod_producto)
+        {
+            throw new NotImplementedException();
+        }
     }    
 }

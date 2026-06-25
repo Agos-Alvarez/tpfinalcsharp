@@ -170,6 +170,7 @@
     <Compile Include="Models\BarcoModel.cs" />
     <Compile Include="Models\Campaniammodel.cs" />
     <Compile Include="Models\ClienteModel.cs" />
+    <Compile Include="Models\FacturaModel.cs" />
     <Compile Include="Models\InspectorModel.cs" />
     <Compile Include="Models\LocalidadModels.cs" />
     <Compile Include="Models\LoteProdModel.cs" />
@@ -1912,8 +1913,10 @@
     <Content Include="Views\Cliente\Show.aspx" />
     <Content Include="Views\Cliente\Create.aspx" />
     <Content Include="Views\Cliente\Index.aspx" />
+    <Content Include="Views\Factura\Create.aspx" />
     <Content Include="Views\Factura\Detail.aspx" />
     <Content Include="Views\Factura\Index.aspx" />
+    <Content Include="Views\Factura\Show.aspx" />
     <Content Include="Views\Inspector\Create.aspx" />
     <Content Include="Views\Inspector\Index.aspx" />
     <Content Include="Views\Inspector\Show.aspx" />

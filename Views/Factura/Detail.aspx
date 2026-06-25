@@ -3,13 +3,14 @@
 <%@ Import Namespace="System.Linq" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="TitleContent" runat="server">
-	Detalle de Factura
+    Detalle de Factura
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
 <%
     var fact = ViewData["Factura"] as Factura;
     var detalles = ViewData["Detalles"] as List<DetalleFactura>;
+    var productos = ViewData["Productos"] as List<Producto>;
 %>
 
 <% if (fact != null) { %>
@@ -93,7 +94,46 @@
                 </tbody>
             </table>
         </div>
-    </div>
+        
+        <hr class="my-4">
+        <h6 class="font-weight-bold text-primary mb-3"><i class="fas fa-plus mr-1"></i>Agregar Producto</h6>
+        <form method="post" action="/Factura/AddDetalle" class="bg-light p-3 rounded border">
+            <input type="hidden" name="nro_fact" value="<%= fact.Nro %>" />
+            <input type="hidden" name="serie_fact" value="<%= fact.Serie %>" />
+            <input type="hidden" name="letra_fact" value="<%= fact.Letra %>" />
+
+            <div class="form-row align-items-end">
+                <div class="col-md-5 mb-2">
+                    <label class="small font-weight-bold">Producto</label>
+                    <select name="cod_producto" class="form-control form-control-sm" required>
+                        <option value="">Seleccione un producto...</option>
+                        <% if (productos != null) {
+                            foreach (var p in productos) { %>
+                                <option value="<%= p.Codigo %>"><%= p.Descripcion %></option>
+                        <% } } %>
+                    </select>
+                </div>
+                <div class="col-md-2 mb-2">
+                    <label class="small font-weight-bold">Precio Unit.</label>
+                    <div class="input-group input-group-sm">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text">$</span>
+                        </div>
+                        <input type="number" step="0.01" name="precio_unit" class="form-control" required />
+                    </div>
+                </div>
+                <div class="col-md-2 mb-2">
+                    <label class="small font-weight-bold">Cantidad</label>
+                    <input type="number" name="cantidad" class="form-control form-control-sm" min="1" required />
+                </div>
+                <div class="col-md-3 mb-2">
+                    <button type="submit" class="btn btn-success btn-sm btn-block">
+                        <i class="fas fa-check mr-1"></i>Añadir Renglón
+                    </button>
+                </div>
+            </div>
+        </form>
+        </div>
 </div>
 
 <% } else { %>

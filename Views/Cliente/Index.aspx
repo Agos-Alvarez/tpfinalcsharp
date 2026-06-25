@@ -58,7 +58,10 @@
                          </td>
                             <td class="text-center">
                                 <a href="/Cliente/Show?cuil=<%: item.Cuil %>" class="btn btn-info btn-sm" title="Editar"><i class="fas fa-edit"></i></a>
-                                <a href="#" class="btn btn-danger btn-sm" title="Eliminar" onclick="return confirm('¿Eliminar cliente?');"><i class="fas fa-trash"></i></a>
+                                <form method="post" action="/Cliente/Delete" style="display:inline" class="delete-form">
+                                    <input type="hidden" name="cuil" value="<%: item.Cuil %>" />
+                                    <button type="button" class="btn btn-danger btn-sm btn-delete-cliente" title="Eliminar"><i class="fas fa-trash"></i></button>
+                                </form>
                             </td>
                         </tr>
                         <%   }
@@ -111,6 +114,24 @@
 </div>
 <script src="../../Content/js/sweetalert2.js"></script>
 <script type="text/javascript">
+    document.querySelectorAll('.btn-delete-cliente').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+            var form = this.closest('form.delete-form');
+            Swal.fire({
+                title: '¿Eliminar cliente?',
+                text: 'Esta accion no se puede deshacer.',
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#e74a3b',
+                cancelButtonColor: '#858796',
+                confirmButtonText: 'S&iacute;, eliminar',
+                cancelButtonText: 'Cancelar'
+            }).then(function (result) {
+                if (result.value)
+                    form.submit();
+            });
+        });
+    });
     <% if (TempData["Success"] != null) { %>
     window.setTimeout(function () {
         Swal.fire({
@@ -124,5 +145,16 @@
         });
     }, 100);
     <% } %>
+<% if (TempData["Error"] != null) { %>
+    window.setTimeout(function () {
+        Swal.fire({
+            type: 'error',
+            title: 'Error',
+            text: '<%: TempData["Error"] %>',
+        confirmButtonColor: '#e74a3b',
+        confirmButtonText: 'Aceptar'
+    });
+}, 100);
+<% } %>
 </script>
 </asp:Content>

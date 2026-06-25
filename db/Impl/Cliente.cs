@@ -45,6 +45,13 @@ namespace Nautilus.db
             }
             return ORMDB<Cliente>.SaveObject(this);
         }
+
+        public bool DeleteObj()
+        {
+            return ORMDB<Cliente>.DeleteObject(this);
+        }
+
+
         // Metodos estaticos para no usar una instancia para acceder a metodo FindAll-Cliente
         public static List<Cliente> FindAllStatic(string criterio=null, Comparison<Cliente> compara=null)
         {

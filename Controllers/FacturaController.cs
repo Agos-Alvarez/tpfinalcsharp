@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using Nautilus.db;
+using WebDemo.Models;
 
 namespace WebDemo.Controllers
 {
@@ -20,7 +21,7 @@ namespace WebDemo.Controllers
 
             // resguardar en el diccionario de intercambio con la pagina visual
             ViewData["Facturas"] = facturas;
-            ViewData["CuilFiltro"] = cuil;            
+            ViewData["CuilFiltro"] = cuil;
             ViewData["Clientes"] = clientes;
             // mostrar la pagina.
             return View();
@@ -35,9 +36,91 @@ namespace WebDemo.Controllers
             var fact = facturas[0];
             var detalles = DetalleFactura.FindAllStatic("nro_fact=" + nro + " and serie_fact=" + serie + " and letra_fact='" + letra + "'");
             // resguardar en el diccionario de intercambio con la pagina visual
+            ViewData["Productos"] = Producto.FindAllStatic();
             ViewData["Factura"] = fact;
             ViewData["Detalles"] = detalles;
             return View();
+        }
+        public ActionResult Show(int nro, int serie, string letra)
+        {
+            var facturas = Factura.FindAllStatic("nro=" + nro + " and serie=" + serie + " and letra='" + letra + "'");
+            if (facturas == null || facturas.Count == 0)
+                return Redirect("/Factura");
+
+            ViewData["Factura"] = facturas[0];
+            ViewData["Detalles"] = DetalleFactura.FindAllStatic("nro_fact=" + nro + " and serie_fact=" + serie + " and letra_fact='" + letra + "'");
+            return View();
+        }
+
+        private FacturaModel CargarListas(FacturaModel model = null)
+        {
+            if (model == null) model = new FacturaModel();
+            var clientes = Cliente.FindAllStatic();
+            model.ClientesList = clientes != null
+                ? clientes.Select(c => new SelectListItem { Value = c.Cuil, Text = c.RazonSocial }).ToList()
+                : new List<SelectListItem>();
+
+            var medios = MedioPago.FindAllStatic();
+            model.MediosPagoList = medios != null
+                ? medios.Select(m => new SelectListItem { Value = m.Codigo.ToString(), Text = m.Descripcion }).ToList()
+                : new List<SelectListItem>();
+
+            return model;
+        }
+
+        public ActionResult Create()
+        {
+            var model = CargarListas();
+            model.IsNew = true;
+            model.Fecha = DateTime.Today;
+            return View(model);
+        }
+
+        [HttpPost]
+        public ActionResult Create(FacturaModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(CargarListas(model));
+            }
+            var nuevaFactura = new Factura
+            {
+                Nro = model.Nro,
+                Serie = model.Serie,
+                Letra = model.Letra,
+                Fecha = model.Fecha,
+                CuilCliente = model.CuilCliente,
+                CodMpago = model.CodMpago
+            };
+            if (nuevaFactura.SaveObj())
+            {
+                return Redirect("/Factura/Detail?nro=" + model.Nro + "&serie=" + model.Serie + "&letra=" + model.Letra);
+            }
+            ModelState.AddModelError("", "Error interno al guardar la factura en la base de datos.");
+            return View(CargarListas(model));
+        }
+        [HttpPost]
+        public ActionResult AddDetalle(int nro_fact, int serie_fact, string letra_fact, int cod_producto, int cantidad, float precio_unit)
+        {
+            var detallesActuales = DetalleFactura.FindAllStatic("nro_fact=" + nro_fact + " and serie_fact=" + serie_fact + " and letra_fact='" + letra_fact + "'");
+            int proximoRenglon = 1;
+            if (detallesActuales != null && detallesActuales.Count > 0)
+            {
+                proximoRenglon = detallesActuales.Max(d => d.Renglon) + 1;
+            }
+
+            var nuevoDetalle = new DetalleFactura
+            {
+                NroFact = nro_fact,
+                SerieFact = serie_fact,
+                LetraFact = letra_fact,
+                Renglon = proximoRenglon,
+                CodProducto = cod_producto,
+                Cantidad = cantidad,
+                PrecioUnit = precio_unit
+            };
+            nuevoDetalle.SaveObj();
+            return Redirect("/Factura/Detail?nro=" + nro_fact + "&serie=" + serie_fact + "&letra=" + letra_fact);
         }
     }
 }
