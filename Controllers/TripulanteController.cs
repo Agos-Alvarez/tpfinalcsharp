@@ -121,6 +121,20 @@ namespace WebDemo.Controllers
             ModelState.AddModelError("", "Error al actualizar el tripulante.");
             return View("Show", model);
         }
+        // POST /Tripulante/Eliminar 
+        [HttpPost]
+        public ActionResult Delete(string cuil)
+        {
+            var obj = Tripulante.FindByKeyStatic(cuil);
+            if (obj != null)
+            {
+                if (obj.DeleteObj())
+                    TempData["Success"] = "Tripulante eliminado correctamente.";
+                else
+                    TempData["Error"] = "No se puede eliminar el tripulante porque tiene registros asociados.";
+            }
+            return Redirect("/Tripulante");
+        }
 
         // GET /Tripulante/Listado
         public ActionResult Listado(string search, string sortField, string sortDir,

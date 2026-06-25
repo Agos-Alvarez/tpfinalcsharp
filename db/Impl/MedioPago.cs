@@ -44,8 +44,11 @@ namespace Nautilus.db
             if (compara != null)
                 lista.Sort(compara);
             return lista;
-        }        
-
+        }
+        public bool DeleteObj()
+        {
+            return ORMDB<MedioPago>.DeleteObject(this);
+        }
         public static MedioPago FindByKeyStatic(params object[] key)
         {
             return ORMDB<MedioPago>.FindbyKey(key);

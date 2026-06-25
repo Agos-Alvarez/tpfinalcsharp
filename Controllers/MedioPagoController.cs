@@ -111,6 +111,21 @@ namespace WebDemo.Controllers
             return View("Show", model);
         }
 
+        //POST /MedioPago/Eliminar
+        [HttpPost]
+        public ActionResult Delete(int codigo)
+        {
+            var obj = MedioPago.FindByKeyStatic(codigo);  
+            if (obj != null)
+            {
+                if (obj.DeleteObj())
+                    TempData["Success"] = "Eliminado correctamente.";
+                else
+                    TempData["Error"] = "No se puede eliminar porque tiene registros asociados.";
+            }
+            return Redirect("/MedioPago");  
+        }
+
         // GET /MedioPago/Listado
         public ActionResult Listado(string search, string sortField, string sortDir,
                                     int page = 1, int pageSize = 10)

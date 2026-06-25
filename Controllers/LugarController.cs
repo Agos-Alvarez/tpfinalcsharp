@@ -107,6 +107,20 @@ namespace WebDemo.Controllers
             ModelState.AddModelError("", "Error al actualizar el lugar.");
             return View("Show", model);
         }
+        // POST /Lugar/Eliminar
+        [HttpPost]
+        public ActionResult Delete(int codigo)
+        {
+            var obj = Lugar.FindByKeyStatic(codigo);  
+            if (obj != null)
+            {
+                if (obj.DeleteObj())
+                    TempData["Success"] = "Eliminado correctamente.";
+                else
+                    TempData["Error"] = "No se puede eliminar porque tiene registros asociados.";
+            }
+            return Redirect("/Lugar");  
+        }
 
         // GET /Lugar/Listado
         public ActionResult Listado(string search, string sortField, string sortDir,

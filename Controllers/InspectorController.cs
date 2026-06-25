@@ -115,6 +115,21 @@ namespace WebDemo.Controllers
             return View("Show", model);
         }
 
+        // POST /Inspector/Eliminar
+        [HttpPost]
+        public ActionResult Delete(int matricula)
+        {
+            var obj = Inspector.FindByKeyStatic(matricula);
+            if (obj != null)
+            {
+                if (obj.DeleteObj())
+                    TempData["Success"] = "Inspector eliminado correctamente.";
+                else
+                    TempData["Error"] = "No se puede eliminar el insperctor porque tiene registros asociados.";
+            }
+            return Redirect("/Inspector");
+        }
+
         // GET /Inspector/Listado
         public ActionResult Listado(string search, string sortField, string sortDir,
                                     int page = 1, int pageSize = 10)
