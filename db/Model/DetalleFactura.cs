@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Remoting.Messaging;
 using System.Text;
 
 namespace Nautilus.db
@@ -81,7 +82,7 @@ namespace Nautilus.db
             get {
                 if (this._producto == null && this._cod_producto != 0)
                     this._producto = ORMDB<Producto>.FindbyKey(_cod_producto);
-                return null;
+                return _producto;
             }
         }
         #endregion

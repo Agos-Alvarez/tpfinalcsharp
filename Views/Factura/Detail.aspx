@@ -147,8 +147,13 @@
     function autocompletarPrecio(sel) {
         var opt = sel.options[sel.selectedIndex];
         var precio = opt.getAttribute("data-precio");
-        document.getElementById("inputPrecio").value = precio ? precio : "";
+        var form = sel.closest("form");
+        var inputPrecio = form.querySelector("[name='precio_unit']");
+        if (inputPrecio && precio) {
+            inputPrecio.value = precio;
+        }
     }
+        
     <% if (TempData["Success"] != null) { %>
     window.setTimeout(function () {
         Swal.fire({

@@ -80,7 +80,7 @@ namespace Nautilus.db
                 {
                     _cliente = ORMDB<Cliente>.FindbyKey(_cuil_cliente);
                 }
-                return null;
+                return _cliente;
             }
         }
 
@@ -91,7 +91,7 @@ namespace Nautilus.db
                 {
                     _medioPago = ORMDB<MedioPago>.FindbyKey(_cod_mpago);
                 }
-                return null;
+                return _medioPago;
             }
         }
         #endregion

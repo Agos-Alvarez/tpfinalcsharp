@@ -97,9 +97,16 @@ namespace WebDemo.Controllers
 
         [HttpPost]
         public ActionResult AddDetalle(int nro_fact, int serie_fact, string letra_fact,
-                                       int cod_producto, int cantidad, float? precio_unit)
+                                       int cod_producto, int cantidad, string precio_unit)
         {
             string redirectUrl = "/Factura/Detail?nro=" + nro_fact + "&serie=" + serie_fact + "&letra=" + letra_fact;
+
+            // Parsear precio con punto como separador decimal
+            float precioFloat = 0;
+            float.TryParse(precio_unit,
+                System.Globalization.NumberStyles.Float,
+                System.Globalization.CultureInfo.InvariantCulture,
+                out precioFloat);
 
             // Validar que el producto exista
             var producto = Producto.FindByKeyStatic(cod_producto);
@@ -131,12 +138,11 @@ namespace WebDemo.Controllers
                 Renglon = proximoRenglon,
                 CodProducto = cod_producto,
                 Cantidad = cantidad,
-                PrecioUnit = precio_unit ?? 0
+                PrecioUnit = precioFloat
             };
 
             if (nuevoDetalle.SaveObj())
             {
-                // Descontar del stock
                 producto.Stock -= cantidad;
                 producto.SetIsObjFromDB();
                 producto.SaveObj();
