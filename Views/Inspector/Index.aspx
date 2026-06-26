@@ -13,9 +13,14 @@
 %>
 <div class="d-sm-flex align-items-center justify-content-between mb-4">
     <h1 class="h3 mb-0 text-gray-800"><i class="fas fa-user-tie text-primary mr-2"></i>Inspectores</h1>
-    <a href="/Inspector/Create" class="btn btn-primary shadow-sm">
+    <div>
+        <a href="/Inspector/Listado" class="btn btn-success shadow-sm mr-2">
+            <i class="fas fa-list fa-sm mr-1"></i>Listado avanzado
+        </a>
+         <a href="/Inspector/Create" class="btn btn-primary shadow-sm">
         <i class="fas fa-plus fa-sm mr-1"></i>Agregar
-    </a>
+        </a>
+    </div>
 </div>
 
 <div class="card shadow mb-4">
