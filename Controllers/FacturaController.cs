@@ -122,5 +122,8 @@ namespace WebDemo.Controllers
             nuevoDetalle.SaveObj();
             return Redirect("/Factura/Detail?nro=" + nro_fact + "&serie=" + serie_fact + "&letra=" + letra_fact);
         }
+        
+
     }
+
 }
