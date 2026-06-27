@@ -11,17 +11,18 @@
     var totalPages = (int)(ViewData["TotalPages"] ?? 1);
     var total = (int)(ViewData["Total"] ?? 0);
 %>
-<div class="d-sm-flex align-items-center justify-content-between mb-4">
-    <h1 class="h3 mb-0 text-gray-800"><i class="fas fa-university text-primary mr-2"></i>Bancos</h1>
-    <div>
-        <a href="/Barco/Listado" class="btn btn-success shadow-sm mr-2">
-            <i class="fas fa-list fa-sm mr-1"></i>Listado avanzado
-        </a>
-        <a href="/Barco/Create" class="btn btn-primary shadow-sm">
-            <i class="fas fa-plus fa-sm mr-1"></i>Agregar
-        </a>
+
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800"><i class="fas fa-ship text-primary mr-2"></i>Barcos</h1>
+        <div>
+            <a href="/Barco/Listado" class="btn btn-success shadow-sm mr-2">
+                <i class="fas fa-list fa-sm mr-1"></i>Listado avanzado
+            </a>
+            <a href="/Barco/Create" class="btn btn-primary shadow-sm">
+                <i class="fas fa-plus fa-sm mr-1"></i>Agregar
+            </a>
+        </div>
     </div>
-</div>
 
 <div class="card shadow mb-4">
     <div class="card-header py-3">
