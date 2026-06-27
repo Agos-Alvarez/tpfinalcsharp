@@ -154,6 +154,24 @@ namespace WebDemo.Controllers
                 return Redirect("/Barco/Show/" + matBarco);
             }
 
+            //capitan 
+            var nuevoTripulante = Tripulante.FindByKeyStatic(cuilTripulante);
+            if (nuevoTripulante != null && !string.IsNullOrEmpty(nuevoTripulante.Apellido)
+                && nuevoTripulante.Apellido.EndsWith("_capitan"))
+            {
+                var activos = BarcoTripulante.FindAllStatic("mat_barco = " + matBarco + " AND f_hasta IS NULL");
+                bool yaHayCapitan = activos.Any(a =>
+                {
+                    var t = Tripulante.FindByKeyStatic(a.CuilTripulante);
+                    return t != null && !string.IsNullOrEmpty(t.Apellido) && t.Apellido.EndsWith("_capitan");
+                });
+                if (yaHayCapitan)
+                {
+                    TempData["Error"] = "El barco ya tiene un capitan activo. Primero retire al capitan actual.";
+                    return Redirect("/Barco/Show/" + matBarco);
+                }
+            }
+            
             DateTime fechaHasta;
             bool tieneHasta = DateTime.TryParseExact(fHasta, "yyyy-MM-dd",
                     System.Globalization.CultureInfo.InvariantCulture,
@@ -301,6 +319,13 @@ namespace WebDemo.Controllers
             if (s.Contains(",") || s.Contains("\"") || s.Contains("\n"))
                 return "\"" + s.Replace("\"", "\"\"") + "\"";
             return s;
+        }
+
+        private static String ApellidoLimpio(string apellido)
+        {
+            if (!string.IsNullOrEmpty(apellido) && apellido.EndsWith("_capitan"))
+                return apellido.Substring(0, apellido.Length - 8);
+            return apellido ?? "";
         }
     }
 }

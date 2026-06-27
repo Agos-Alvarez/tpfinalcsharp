@@ -81,7 +81,7 @@
                        else
                        { %>
                     <tr>
-                        <td colspan="6" class="text-center text-muted py-4">
+                        <td colspan="7" class="text-center text-muted py-4">
                             <i class="fas fa-inbox fa-2x d-block mb-2"></i>No hay facturas registradas
                         </td>
                     </tr>

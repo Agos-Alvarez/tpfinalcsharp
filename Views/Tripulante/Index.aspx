@@ -38,6 +38,7 @@
                         <th>Nombres</th>
                         <th>Teléfono</th>
                         <th>Localidad</th>
+                        <th class="text-center">Capitan</th>
                         <th class="text-center">Acciones</th>
                     </tr>
                 </thead>
@@ -52,6 +53,11 @@
                         <td><%: item.Nombres %></td>
                         <td><%: item.Telefono %></td>
                         <td><%: item.Localidad %></td>
+                        <td class="text-center">
+                            <% if (item.EsCapitan) { %>
+                            <span title="Capitán"><i class="fas fa-anchor text-primary"></i></span>
+                            <% } %>
+                        </td>
                         <td class="text-center">
                             <a href="/Tripulante/Show/<%: item.Cuil %>" class="btn btn-info btn-sm" title="Editar"><i class="fas fa-edit"></i></a>
                             <form method="post" action="/Tripulante/Delete" style="display:inline" class="delete-form">

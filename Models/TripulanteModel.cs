@@ -72,6 +72,8 @@ namespace WebDemo.Models
         public List<SelectListItem> LocalidadesList { get; set; }
 
         public bool IsNew { get; set; }
+
+        public bool EsCapitan { get; set; }
     }
 
     public class TripulanteModelViewList
@@ -81,10 +83,18 @@ namespace WebDemo.Models
         public string Nombres { get; set; }
         public string Telefono { get; set; }
         public string Localidad { get; set; }
+        public bool EsCapitan { get; set; }
     }
 
     public class TripulanteStatic
     {
+        public static string ApellidoLimpio(string apellido)
+        {
+            if (!string.IsNullOrEmpty(apellido) && apellido.EndsWith("_capitan"))
+                return apellido.Substring(0, apellido.Length - 8);
+            return apellido ?? "";
+        }
+
         public static List<SelectListItem> GetListado()
         {
             return Tripulante.FindAllStatic()

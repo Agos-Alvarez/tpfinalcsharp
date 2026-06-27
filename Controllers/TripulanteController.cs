@@ -229,5 +229,12 @@ namespace WebDemo.Controllers
                 return "\"" + s.Replace("\"", "\"\"") + "\"";
             return s;
         }
+
+        private static string ApellidoLimpio(string apellido)
+        {
+            if (!string.IsNullOrEmpty(apellido) && apellido.EndsWith("_capitan"))
+                return apellido.Substring(0, apellido.Length - 8);
+            return apellido ?? "";
+        }
     }
 }

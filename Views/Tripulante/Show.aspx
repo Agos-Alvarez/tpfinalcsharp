@@ -62,6 +62,15 @@
                 <%: Html.ValidationMessageFor(m => m.CodPostal, "", new { @class = "text-danger" }) %>
             </div>
         </div>
+        <div class="form-group row">
+            <label class="col-sm-3 col-form-label">
+                <i class="fas fa-anchor text-primary mr-1"></i>Capitán
+            </label>
+            <div class="col-sm-5 d-flex align-items-center">
+                <%: Html.CheckBoxFor(m => m.EsCapitan) %>
+                <span class="ml-2 text-muted small">Marcar si este tripulante es capitán de barco</span>
+            </div>
+        </div>
 
         <hr />
         <div class="form-group row">
