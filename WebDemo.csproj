@@ -1918,6 +1918,7 @@
     <Content Include="Views\Factura\Create.aspx" />
     <Content Include="Views\Factura\Detail.aspx" />
     <Content Include="Views\Factura\Index.aspx" />
+    <Content Include="Views\Factura\Listado.aspx" />
     <Content Include="Views\Factura\Show.aspx" />
     <Content Include="Views\Inspector\Create.aspx" />
     <Content Include="Views\Inspector\Index.aspx" />

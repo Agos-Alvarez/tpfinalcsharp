@@ -34,6 +34,11 @@ namespace Nautilus.db
         {
             return ORMDB<DetalleFactura>.SaveObject(this);
         }
+
+        public bool DeleteObj()
+        {
+            return ORMDB<DetalleFactura>.DeleteObject(this);
+        }
         public static List<DetalleFactura> FindAllStatic(string criterio=null, Comparison<DetalleFactura> compara=null)
         {
             var lista = ORMDB<DetalleFactura>.FindAll(criterio);
