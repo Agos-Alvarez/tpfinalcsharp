@@ -49,7 +49,11 @@
                     <tr class="<%= item.Anulada ? "table-secondary" : "" %>">
                         <td><%: item.Codigo %></td>
                         <td><%: item.Fecha %></td>
-                        <td><%: item.Campania %></td>
+                        <td>
+                            <a href="/Campania/Show?codigo=<%: item.CodCamp %>" class="text-primary">
+                                <i class="fas fa-external-link-alt mr-1"></i><%: item.Campania %>
+                            </a>
+                        </td>
                         <td><%: item.Inspector %></td>
                         <td><%: item.Observaciones %></td>
                         <td class="text-right">$ <%: item.Importe.ToString("N2") %></td>
