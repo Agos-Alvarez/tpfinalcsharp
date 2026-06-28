@@ -249,6 +249,7 @@ namespace WebDemo.Controllers
             return new ActaInspModelViewList
             {
                 Codigo = a.Codigo,
+                CodCamp = a.CodCamp,
                 Fecha = a.Fecha.ToString("dd/MM/yyyy"),
                 Campania = campDesc,
                 Inspector = a.InspectorObj != null ? a.InspectorObj.Nombre : "",

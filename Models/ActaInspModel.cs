@@ -53,6 +53,7 @@ namespace WebDemo.Models
     {
         public int Codigo { get; set; }
         public string Fecha { get; set; }
+        public int CodCamp { get; set; }
         public string Campania { get; set; }
         public string Inspector { get; set; }
         public string Observaciones { get; set; }
