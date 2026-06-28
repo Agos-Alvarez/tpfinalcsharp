@@ -26,10 +26,11 @@ namespace WebDemo.Controllers
                 .Select(t => new TripulanteModelViewList
                 {
                     Cuil = t.Cuil,
-                    Apellido = t.Apellido,
+                    Apellido = ApellidoLimpio(t.Apellido),
                     Nombres = t.Nombres,
                     Telefono = t.Telefono,
-                    Localidad = localidades.ContainsKey(t.CodPostal) ? localidades[t.CodPostal].Nombre : ""
+                    Localidad = localidades.ContainsKey(t.CodPostal) ? localidades[t.CodPostal].Nombre : "",
+                    EsCapitan = !string.IsNullOrEmpty(t.Apellido) && t.Apellido.EndsWith("_capitan")
                 }).ToList();
 
             ViewData["Page"] = page;
@@ -59,7 +60,7 @@ namespace WebDemo.Controllers
 
             var tripulante = new Tripulante();
             tripulante.Cuil = model.Cuil;
-            tripulante.Apellido = model.Apellido;
+            tripulante.Apellido = model.EsCapitan ? model.Apellido.TrimEnd() + "_capitan" : model.Apellido;
             tripulante.Nombres = model.Nombres ?? "";
             tripulante.Direccion = model.Direccion ?? "";
             tripulante.Telefono = model.Telefono ?? "";
@@ -82,14 +83,16 @@ namespace WebDemo.Controllers
             if (tripulante == null)
                 return Redirect("/Tripulante");
 
+            bool esCapitan = !string.IsNullOrEmpty(tripulante.Apellido) && tripulante.Apellido.EndsWith("_capitan");
             var model = new TripulanteModel
             {
                 Cuil = tripulante.Cuil,
-                Apellido = tripulante.Apellido,
+                Apellido = ApellidoLimpio(tripulante.Apellido),
                 Nombres = tripulante.Nombres,
                 Direccion = tripulante.Direccion,
                 Telefono = tripulante.Telefono,
                 CodPostal = tripulante.CodPostal,
+                EsCapitan = esCapitan,
                 IsNew = false,
                 LocalidadesList = LocalidadStatic.GetListado()
             };
@@ -105,7 +108,7 @@ namespace WebDemo.Controllers
                 return View("Show", model);
 
             var tripulante = Tripulante.FindByKeyStatic(model.Cuil);
-            tripulante.Apellido = model.Apellido;
+            tripulante.Apellido = model.EsCapitan ? model.Apellido.TrimEnd() + "_capitan" : model.Apellido;
             tripulante.Nombres = model.Nombres ?? "";
             tripulante.Direccion = model.Direccion ?? "";
             tripulante.Telefono = model.Telefono ?? "";
@@ -183,10 +186,11 @@ namespace WebDemo.Controllers
                 .Select(t => new TripulanteModelViewList
                 {
                     Cuil = t.Cuil,
-                    Apellido = t.Apellido,
+                    Apellido = ApellidoLimpio(t.Apellido),
                     Nombres = t.Nombres,
                     Telefono = t.Telefono,
-                    Localidad = localidades.ContainsKey(t.CodPostal) ? localidades[t.CodPostal].Nombre : ""
+                    Localidad = localidades.ContainsKey(t.CodPostal) ? localidades[t.CodPostal].Nombre : "",
+                    EsCapitan = !string.IsNullOrEmpty(t.Apellido) && t.Apellido.EndsWith("_capitan")
                 }).ToList();
 
             ViewData["Search"] = search;
@@ -211,7 +215,7 @@ namespace WebDemo.Controllers
             {
                 csv.AppendFormat("{0},{1},{2},{3},{4}\r\n",
                     EscapeCsv(t.Cuil),
-                    EscapeCsv(t.Apellido),
+                    EscapeCsv(ApellidoLimpio(t.Apellido)),
                     EscapeCsv(t.Nombres),
                     EscapeCsv(t.Telefono),
                     EscapeCsv(localidades.ContainsKey(t.CodPostal) ? localidades[t.CodPostal].Nombre : ""));

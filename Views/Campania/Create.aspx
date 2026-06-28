@@ -54,7 +54,7 @@
         <div class="form-group row">
             <label class="col-sm-3 col-form-label">Fecha inicio</label>
             <div class="col-sm-3">
-                <%: Html.TextBoxFor(m => m.FDesde, "{0:yyyy-MM-dd}", new { @class = "form-control", @type = "date" }) %>
+                <%: Html.TextBox("FDesde", Model.FDesde.ToString("yyyy-MM-dd"), new { @class = "form-control", @type = "date" }) %>
                 <%: Html.ValidationMessageFor(m => m.FDesde, "", new { @class = "text-danger" }) %>
             </div>
         </div>
@@ -62,7 +62,7 @@
         <div class="form-group row">
             <label class="col-sm-3 col-form-label">Fecha fin estimada</label>
             <div class="col-sm-3">
-                <%: Html.TextBoxFor(m => m.FHasta, "{0:yyyy-MM-dd}", new { @class = "form-control", @type = "date" }) %>
+                <%: Html.TextBox("FHasta", Model.FHasta.ToString("yyyy-MM-dd"), new { @class = "form-control", @type = "date" }) %>
                 <%: Html.ValidationMessageFor(m => m.FHasta, "", new { @class = "text-danger" }) %>
             </div>
             <div class="col-sm-4">

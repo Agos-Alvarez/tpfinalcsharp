@@ -20,7 +20,7 @@
         <div class="form-group row">
             <label class="col-sm-3 col-form-label"><i class="fas fa-calendar text-primary mr-1"></i>Fecha de procesamiento</label>
             <div class="col-sm-3">
-                <%: Html.TextBoxFor(m => m.Fecha, "{0:yyyy-MM-dd}", new { @class = "form-control", @type = "date" }) %>
+                <%: Html.TextBox("Fecha", Model.Fecha.ToString("yyyy-MM-dd"), new { @class = "form-control", @type = "date" }) %>
                 <%: Html.ValidationMessageFor(m => m.Fecha, "", new { @class = "text-danger" }) %>
             </div>
         </div>
@@ -32,6 +32,20 @@
                 <%: Html.ValidationMessageFor(m => m.CodMateria, "", new { @class = "text-danger" }) %>
             </div>
         </div>
+
+        <% if (ViewData["CodCamp"] != null) { %>
+        <div class="form-group row">
+            <label class="col-sm-3 col-form-label"><i class="fas fa-ship text-primary mr-1"></i>Barco / Campa�a</label>
+            <div class="col-sm-6 col-form-label">
+                <a href="/Barco/Show/<%: ViewData["MatBarco"] %>" class="btn btn-outline-info btn-sm mr-2">
+                    <i class="fas fa-ship mr-1"></i><%: ViewData["BarcoNombre"] %>
+                </a>
+                <a href="/Campania/Show?codigo=<%: ViewData["CodCamp"] %>" class="btn btn-outline-secondary btn-sm">
+                    <i class="fas fa-anchor mr-1"></i>Campa�a #<%: ViewData["CodCamp"] %>
+                </a>
+            </div>
+        </div>
+        <% } %>
 
         <hr />
         <div class="form-group row">

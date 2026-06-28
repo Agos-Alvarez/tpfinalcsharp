@@ -25,7 +25,7 @@
         <div class="form-group row">
             <label class="col-sm-3 col-form-label"><i class="fas fa-calendar text-primary mr-1"></i>Fecha</label>
             <div class="col-sm-3">
-                <%: Html.TextBoxFor(m => m.Fecha, "{0:yyyy-MM-dd}", new { @class = "form-control", @type = "date" }) %>
+                <%: Html.TextBox("Fecha", Model.Fecha.ToString("yyyy-MM-dd"), new { @class = "form-control", @type = "date" }) %>
                 <%: Html.ValidationMessageFor(m => m.Fecha, "", new { @class = "text-danger" }) %>
             </div>
         </div>
@@ -35,8 +35,21 @@
             <div class="col-sm-6">
                 <%: Html.DropDownListFor(m => m.CodCamp, Model.CampaniasList, "Seleccione campana...", new { @class = "form-control" }) %>
                 <%: Html.ValidationMessageFor(m => m.CodCamp, "", new { @class = "text-danger" }) %>
+                <% if (Model.CodCamp > 0) { %>
+                <div class="mt-1">
+                    <a href="/Campania/Show?codigo=<%: Model.CodCamp %>" class="btn btn-outline-secondary btn-sm">
+                        <i class="fas fa-external-link-alt mr-1"></i>Ver campania
+                    </a>
+                     <% if (ViewData["MatBarco"] != null) { %>
+                     <a href="/Barco/Show/<%: ViewData["MatBarco"] %>" class="btn btn-outline-info btn-sm ml-1">
+                        <i class="fas fa-ship mr-1"></i><%: ViewData["BarcoNombre"] %>
+                    </a>
+                    <% } %>
+                </div>
+                <% } %>
             </div>
         </div>
+
 
         <div class="form-group row">
             <label class="col-sm-3 col-form-label"><i class="fas fa-user-tie text-primary mr-1"></i>Inspector</label>

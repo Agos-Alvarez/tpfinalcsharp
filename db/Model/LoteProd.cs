@@ -49,7 +49,7 @@ namespace Nautilus.db
             get {
                 if (_materiaP == null && _cod_materia != 0)
                     _materiaP = MateriaP.FindByKeyStatic(_cod_materia);
-                return null;
+                return _materiaP;
             }
         }
         #endregion

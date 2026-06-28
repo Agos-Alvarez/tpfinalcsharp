@@ -121,7 +121,7 @@ namespace Nautilus.db
                 if (_barco == null && _mat_barco != 0)
                 
                     _barco = Barco.FindByKeyStatic(_mat_barco);
-                return null;
+                return _barco;
             }
         }
 
@@ -130,7 +130,7 @@ namespace Nautilus.db
             get {
                 if (_lugarOrigen == null && _cod_lug_o != 0)
                     _lugarOrigen = Lugar.FindByKeyStatic(_cod_lug_o);
-                return null;
+                return _lugarOrigen;
             }
         }
 
@@ -139,7 +139,7 @@ namespace Nautilus.db
             get {
                 if (_lugarDestino == null && _cod_lug_d != 0)
                     _lugarDestino = Lugar.FindByKeyStatic(_cod_lug_d);
-                return null;
+                return _lugarDestino;
             }
         }
 

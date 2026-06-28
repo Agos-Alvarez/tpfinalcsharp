@@ -100,7 +100,8 @@ namespace WebDemo.Models
             return Tripulante.FindAllStatic()
                 .Select(t => new SelectListItem
                 {
-                    Text = t.Apellido + ", " + t.Nombres,
+                    Text = (t.Apellido != null && t.Apellido.EndsWith("_capitan") ? "⚓ " : "")
+                            + ApellidoLimpio(t.Apellido) + ", " + t.Nombres,
                     Value = t.Cuil
                 })
                 .ToList();

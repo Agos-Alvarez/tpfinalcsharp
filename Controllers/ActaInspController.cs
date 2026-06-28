@@ -96,6 +96,12 @@ namespace WebDemo.Controllers
             model.Importe = a.Importe;
             model.Anulada = a.Anulada;
             model.IsNew = false;
+
+            if (a.CampaniaObj != null && a.CampaniaObj.BarcoObj != null)
+            {
+                ViewData["MatBarco"] = a.CampaniaObj.MatBarco;
+                ViewData["BarcoNombre"] = a.CampaniaObj.BarcoObj.Nombre;
+            }
             return View(model);
         }
 

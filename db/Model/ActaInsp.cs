@@ -96,7 +96,7 @@ namespace Nautilus.db
                 {
                     _campania = Campania.FindByKeyStatic(_cod_camp);
                 }
-                return null;
+                return _campania;
             }
         }
 
@@ -107,7 +107,7 @@ namespace Nautilus.db
                 {
                     _inspector = Inspector.FindByKeyStatic(_mat_inspector);
                 }
-                return null;
+                return _inspector;
             }
         }
         #endregion

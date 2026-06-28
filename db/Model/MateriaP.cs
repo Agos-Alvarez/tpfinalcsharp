@@ -59,7 +59,7 @@ namespace Nautilus.db
                 {
                     _campania = Campania.FindByKeyStatic(_cod_camp);
                 }
-                return null;
+                return _campania;
             }
         }
         #endregion

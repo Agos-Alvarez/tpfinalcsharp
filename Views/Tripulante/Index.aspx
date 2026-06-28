@@ -38,7 +38,7 @@
                         <th>Nombres</th>
                         <th>Teléfono</th>
                         <th>Localidad</th>
-                        <th class="text-center">Capitan</th>
+                        <th class="text-center">Capitán</th>
                         <th class="text-center">Acciones</th>
                     </tr>
                 </thead>
@@ -49,19 +49,13 @@
                            { %>
                     <tr>
                         <td><%: item.Cuil %></td>
-                        <td>
-                            <% if (item.Apellido != null && item.Apellido.EndsWith("_capitan")) { %>
-                                <%: item.Apellido.Substring(0, item.Apellido.Length - 8) %>
-                            <% } else { %>
-                                <%: item.Apellido %>
-                            <% } %>
-                        </td>
+                        <td><%: item.Apellido %></td>
                         <td><%: item.Nombres %></td>
                         <td><%: item.Telefono %></td>
                         <td><%: item.Localidad %></td>
                         <td class="text-center">
-                            <% if (item.Apellido != null && item.Apellido.EndsWith("_capitan")) { %>
-                            <span title="Capitan"><i class="fas fa-anchor text-primary"></i></span>
+                            <% if (item.EsCapitan) { %>
+                            <span title="Capitán"><i class="fas fa-anchor text-primary"></i></span>
                             <% } %>
                         </td>
                         <td class="text-center">

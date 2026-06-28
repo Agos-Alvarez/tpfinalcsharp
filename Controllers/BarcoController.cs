@@ -154,7 +154,6 @@ namespace WebDemo.Controllers
                 return Redirect("/Barco/Show/" + matBarco);
             }
 
-            //capitan 
             var nuevoTripulante = Tripulante.FindByKeyStatic(cuilTripulante);
             if (nuevoTripulante != null && !string.IsNullOrEmpty(nuevoTripulante.Apellido)
                 && nuevoTripulante.Apellido.EndsWith("_capitan"))
@@ -167,11 +166,12 @@ namespace WebDemo.Controllers
                 });
                 if (yaHayCapitan)
                 {
-                    TempData["Error"] = "El barco ya tiene un capitan activo. Primero retire al capitan actual.";
+                    TempData["Error"] = "El barco ya tiene un capitán activo. Primero retire al capitán actual.";
                     return Redirect("/Barco/Show/" + matBarco);
                 }
             }
-            
+
+
             DateTime fechaHasta;
             bool tieneHasta = DateTime.TryParseExact(fHasta, "yyyy-MM-dd",
                     System.Globalization.CultureInfo.InvariantCulture,
@@ -293,8 +293,10 @@ namespace WebDemo.Controllers
                 MatBarco = a.MatBarco,
                 CuilTripulante = a.CuilTripulante,
                 NombreTripulante = tripDict.ContainsKey(a.CuilTripulante)
-                                     ? tripDict[a.CuilTripulante].Apellido + ", " + tripDict[a.CuilTripulante].Nombres
-                                     : a.CuilTripulante,
+                    ? (tripDict[a.CuilTripulante].Apellido != null && tripDict[a.CuilTripulante].Apellido.EndsWith("_capitan") ? "⚓ " : "")
+                      + ApellidoLimpio(tripDict[a.CuilTripulante].Apellido)
+                      + ", " + tripDict[a.CuilTripulante].Nombres
+                    : a.CuilTripulante,
                 FDesde = a.FDesde,
                 FHasta = a.FHasta
             }).ToList();
@@ -321,7 +323,7 @@ namespace WebDemo.Controllers
             return s;
         }
 
-        private static String ApellidoLimpio(string apellido)
+        private static string ApellidoLimpio(string apellido)
         {
             if (!string.IsNullOrEmpty(apellido) && apellido.EndsWith("_capitan"))
                 return apellido.Substring(0, apellido.Length - 8);
