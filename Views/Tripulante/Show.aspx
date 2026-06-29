@@ -91,6 +91,45 @@
             </div>
         </div>
     <% } %>
+    <hr class="my-4" />
+        <h5 class="font-weight-bold text-primary mb-3"><i class="fas fa-ship mr-2"></i>Historial de Campa&ntilde;as</h5>
+        
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover shadow-sm">
+                <thead class="thead-light">
+                    <tr>
+                        <th>Barco</th>
+                        <th>Campa&ntilde;a (C&oacute;d)</th>
+                        <th>Fecha Desde</th>
+                        <th>Fecha Hasta</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (Model.HistorialCampanias != null && Model.HistorialCampanias.Count > 0) { %>
+                        <% foreach(var camp in Model.HistorialCampanias) { %>
+                            <tr>
+                                <td class="font-weight-bold"><%= camp.NombreBarco %></td>
+                                <td><%= camp.CodigoCampania.HasValue ? camp.CodigoCampania.Value.ToString() : "N/A" %></td>
+                                <td><%= camp.FechaDesde.ToString("dd/MM/yyyy") %></td>
+                                <td>
+                                    <% if (camp.FechaHasta.HasValue) { %>
+                                        <%= camp.FechaHasta.Value.ToString("dd/MM/yyyy") %>
+                                    <% } else { %>
+                                        <span class="badge badge-success">En curso</span>
+                                    <% } %>
+                                </td>
+                            </tr>
+                        <% } %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="4" class="text-center text-muted py-3">
+                                <i class="fas fa-info-circle mr-1"></i>El tripulante no registra campa&ntilde;as.
+                            </td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
 <script src="/Content/js/sweetalert2.js"></script>

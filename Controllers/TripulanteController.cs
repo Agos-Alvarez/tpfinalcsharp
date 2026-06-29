@@ -82,6 +82,24 @@ namespace WebDemo.Controllers
             var tripulante = Tripulante.FindByKeyStatic(id);
             if (tripulante == null)
                 return Redirect("/Tripulante");
+            var asignaciones = BarcoTripulante.FindAllStatic(string.Format("cuil_tripulante = '{0}'", tripulante.Cuil));
+            var historial = new List<CampaniaTripulanteView>();
+
+            if (asignaciones != null)
+            {
+                foreach (var asig in asignaciones)
+                {
+                    var campania = Campania.FindAllStatic(string.Format("mat_barco = {0} AND f_desde = '{1:yyyy-MM-dd}'", asig.MatBarco, asig.FDesde)).FirstOrDefault();
+                    string nombreBarco = asig.BarcoObj != null ? asig.BarcoObj.Nombre : "Matrícula " + asig.MatBarco;
+                    historial.Add(new CampaniaTripulanteView
+                    {
+                        NombreBarco = nombreBarco,
+                        FechaDesde = asig.FDesde,
+                        FechaHasta = asig.FHasta,
+                        CodigoCampania = campania != null ? campania.Codigo : (int?)null
+                    });
+                }
+            }
 
             bool esCapitan = !string.IsNullOrEmpty(tripulante.Apellido) && tripulante.Apellido.EndsWith("_capitan");
             var model = new TripulanteModel
@@ -94,11 +112,12 @@ namespace WebDemo.Controllers
                 CodPostal = tripulante.CodPostal,
                 EsCapitan = esCapitan,
                 IsNew = false,
-                LocalidadesList = LocalidadStatic.GetListado()
+                LocalidadesList = LocalidadStatic.GetListado(),
+                HistorialCampanias = historial.OrderByDescending(h => h.FechaDesde).ToList()
             };
             return View(model);
         }
-
+       
         // POST /Tripulante/Update
         [HttpPost]
         public ActionResult Update(TripulanteModel model)

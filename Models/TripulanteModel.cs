@@ -74,6 +74,16 @@ namespace WebDemo.Models
         public bool IsNew { get; set; }
 
         public bool EsCapitan { get; set; }
+
+        public List<CampaniaTripulanteView> HistorialCampanias { get; set; }
+    }
+
+    public class CampaniaTripulanteView
+    {
+        public string NombreBarco { get; set; }
+        public DateTime FechaDesde { get; set; }
+        public DateTime? FechaHasta { get; set; }
+        public int? CodigoCampania { get; set; }
     }
 
     public class TripulanteModelViewList
