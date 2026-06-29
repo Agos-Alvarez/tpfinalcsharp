@@ -52,7 +52,12 @@
                         <td><%: item.Nombre %></td>
                         <td><%: item.AnioCrea %></td>
                         <td><%: item.Capacidad %></td>
-                        <td><%: item.Tipo %></td>
+                        <td><% if (item.Tipo == 1) { %>Costero
+                            <% } else if (item.Tipo == 2) { %> Media distancia
+                            <% } else if (item.Tipo == 3) { %>Aguas lejanas
+                            <% } else if (item.Tipo == 4) { %>Altura prolongada
+                            <% } else { %>-<% } %>
+                        </td>
                         <td class="text-center">
                             <% if (item.Activo) { %>
                             <span class="badge badge-success">Activo</span>

@@ -89,7 +89,8 @@ namespace WebDemo.Controllers
             {
                 foreach (var asig in asignaciones)
                 {
-                    var campania = Campania.FindAllStatic(string.Format("mat_barco = {0} AND f_desde = '{1:yyyy-MM-dd}'", asig.MatBarco, asig.FDesde)).FirstOrDefault();
+                    var campanias = Campania.FindAllStatic(string.Format("mat_barco = {0}", asig.MatBarco));
+                    var campania = campanias != null ? campanias.FirstOrDefault() : null;
                     string nombreBarco = asig.BarcoObj != null ? asig.BarcoObj.Nombre : "Matrícula " + asig.MatBarco;
                     historial.Add(new CampaniaTripulanteView
                     {
